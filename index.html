@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="EMU600：末班（EMU600: LAST TRAIN）— 下一站，未知。台灣南線區間車第一人稱恐怖遊戲。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%227%22%20fill=%22%2309141c%22/%3E%3Crect%20x=%226%22%20y=%224%22%20width=%2220%22%20height=%2221%22%20rx=%225%22%20fill=%22%23bdced0%22/%3E%3Cpath%20fill=%22%23173044%22%20d=%22M8%209h7v8H8zm9%200h7v8h-7z%22/%3E%3Cpath%20stroke=%22%23b84430%22%20stroke-width=%222%22%20d=%22M12%207h8%22/%3E%3Cpath%20stroke=%22%23ffe5aa%22%20stroke-width=%223%22%20d=%22M9%2021h4m6%200h4%22/%3E%3Cpath%20stroke=%22%23bdced0%22%20stroke-width=%222%22%20d=%22m12%2024-4%205m12-5%204%205%22/%3E%3C/svg%3E" />
+  <title>EMU600：末班 · LAST TRAIN</title>
+  <link rel="stylesheet" href="./src/ui/styles.css?v=v02mob1" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/build/three.module.js",
+        "three/addons/": "./vendor/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="viewport" aria-label="EMU600：末班 3D 畫面"></canvas>
+
+  <!-- In-Game HUD (hidden on Main Menu) -->
+  <header id="status" hidden>載入車廂中…</header>
+  <div id="perf" hidden aria-live="off"></div>
+  <div id="dot" hidden></div>
+  <div id="pointerLockHint" hidden role="status">點擊畫面恢復視角控制（左鍵揮擊・Esc 暫停）</div>
+  <div id="prompt" hidden aria-live="polite"></div>
+  <div id="caption" hidden role="status"></div>
+  <div id="chaseVignette"></div>
+  <div id="qteOverlay" hidden role="alert" aria-live="assertive">
+    <div id="qteCard" class="qte-card" role="button" tabindex="0" aria-label="連按或長按掙脫">
+      <div class="qte-ring-wrap">
+        <svg class="qte-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="qte-track" cx="60" cy="60" r="54"></circle>
+          <circle id="qteProgressCircle" class="qte-progress" cx="60" cy="60" r="54"></circle>
+        </svg>
+        <div class="qte-key-center">
+          <span class="qte-key-badge qte-touch-badge">掙脫</span>
+          <span id="qtePct" class="qte-pct">0%</span>
+        </div>
+      </div>
+      <div id="qteLabel" class="qte-label">連按或長按掙脫！</div>
+      <div class="qte-sub">點擊圓環或右側「掙脫」鈕</div>
+    </div>
+  </div>
+  <div id="fade"></div>
+  <div id="transitionFade"></div>
+
+  <!-- Dedicated Mobile / Tablet Multi-Touch HUD (Always enabled by default) -->
+  <div id="mobileControls" class="mobile-controls" hidden aria-label="觸控操作介面">
+    <div id="mLookZone" class="m-look-zone" aria-hidden="true"></div>
+    <button id="mBtnPause" class="m-pause-btn" type="button" aria-label="暫停遊戲">⏸</button>
+
+    <div id="mJoyZone" class="m-joy-zone" aria-label="移動搖桿">
+      <div id="mJoyBase" class="m-joy-base">
+        <div class="m-joy-ring" aria-hidden="true"></div>
+        <div id="mJoyKnob" class="m-joy-knob"></div>
+      </div>
+      <span class="m-joy-hint" aria-hidden="true">移動 · 推到底奔跑</span>
+    </div>
+
+    <div class="m-actions" aria-label="右側操作按鈕">
+      <button id="mBtnFlashlight" class="m-action-btn m-btn-torch" type="button" disabled aria-label="手電筒">
+        <span class="m-btn-icon" aria-hidden="true">🔦</span>
+        <span class="m-btn-label">手電筒</span>
+        <span class="m-btn-sub">未取得</span>
+      </button>
+      <button id="mBtnAttack" class="m-action-btn m-btn-attack" type="button" disabled aria-label="攻擊">
+        <span class="m-btn-icon" aria-hidden="true">⛏</span>
+        <span class="m-btn-label">攻擊</span>
+        <span class="m-btn-sub">未取得</span>
+      </button>
+      <button id="mBtnInteract" class="m-action-btn m-btn-interact" type="button" aria-label="互動">
+        <span class="m-btn-icon" aria-hidden="true">✋</span>
+        <span class="m-btn-label">互動</span>
+        <span class="m-btn-sub"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Portrait Orientation Guide (Auto-hides in Landscape) -->
+  <div id="rotateOverlay" class="rotate-overlay" hidden role="dialog" aria-modal="false" aria-label="橫向握持建議">
+    <div class="rotate-card">
+      <div class="rotate-icon" aria-hidden="true">📱 ↻</div>
+      <h2 class="rotate-title">請橫向握持手機／平板遊玩</h2>
+      <p class="rotate-desc">橫向畫面可完整顯示第一人稱車廂視野與左右觸控按鍵，獲得最佳沉浸體驗。</p>
+      <button id="rotateDismissBtn" type="button" class="cinema-btn ghost rotate-dismiss-btn">仍以直屏繼續</button>
+    </div>
+  </div>
+
+  <footer id="controlsBar" hidden></footer>
+
+  <!-- Phase 5A: Cinematic Main Menu (Left-Aligned over Low-Angle Night Carriage) -->
+  <main id="mainMenu" class="menu-screen" aria-label="主選單">
+    <div class="menu-left-gradient" aria-hidden="true"></div>
+    <div class="menu-content">
+      <div class="menu-title-block">
+        <div class="menu-eyebrow">EMU600</div>
+        <h1 class="menu-title">末班</h1>
+        <div class="menu-en">LAST TRAIN</div>
+        <p class="menu-tagline">下一站，未知。</p>
+      </div>
+
+      <div id="menuLoadPanel" class="menu-load-panel" role="status" aria-live="polite">
+        <p id="menuLoadNotice" class="menu-load-notice">正在載入遊戲，首次開啟可能需要較長時間，請耐心等候</p>
+        <div class="menu-load-meta">
+          <span id="menuLoadStage">正在讀取設定檔…</span>
+          <span id="menuLoadPct">0%</span>
+        </div>
+        <div class="menu-load-track" aria-hidden="true">
+          <div id="menuLoadFill" class="menu-load-fill"></div>
+        </div>
+      </div>
+
+      <nav class="menu-nav" aria-label="主選單導覽">
+        <button id="menuStartBtn" class="menu-btn primary" type="button" disabled>載入中 0%</button>
+        <button id="menuSettingsBtn" class="menu-btn" type="button" disabled>設定</button>
+        <button id="menuControlsBtn" class="menu-btn" type="button" disabled>操作說明</button>
+        <button id="menuCreditsBtn" class="menu-btn" type="button" disabled>製作團隊</button>
+      </nav>
+
+      <div id="menuDebugBar" class="menu-debug-bar" hidden>
+        <span class="menu-debug-tag">DEBUG 模式</span>
+        <button id="menuDebugDrawerBtn" type="button" class="menu-debug-btn">章節跳轉（Tab）</button>
+        <button id="menuDebugFlickerBtn" type="button" class="menu-debug-btn">觸發閃爍＋黑影</button>
+      </div>
+
+      <p id="errorBox" class="error-box" hidden></p>
+    </div>
+    <div class="menu-bottom-note">EMU600：末班　·　建議配戴耳機體驗</div>
+    <button id="menuAudioUnlockHint" type="button" class="menu-audio-hint" hidden>點擊任意處啟用主選單配樂</button>
+  </main>
+
+  <!-- Phase 5A: True Freeze-Pause Menu (Esc) -->
+  <aside id="pauseMenu" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <div class="cinema-modal pause-modal">
+      <div class="modal-eyebrow">EMU600：末班</div>
+      <h2 id="pauseTitle" class="modal-title">遊戲已暫停</h2>
+      <div class="pause-nav">
+        <button id="pauseResumeBtn" class="menu-btn primary" type="button">繼續遊戲</button>
+        <button id="pauseSettingsBtn" class="menu-btn" type="button">設定</button>
+        <button id="pauseControlsBtn" class="menu-btn" type="button">操作說明</button>
+        <button id="pauseRestartBtn" class="menu-btn" type="button">重新開始</button>
+        <button id="pauseMainMenuBtn" class="menu-btn danger-subtle" type="button">返回主選單</button>
+      </div>
+      <p class="modal-foot-hint">點擊「繼續遊戲」回到車廂</p>
+    </div>
+  </aside>
+
+  <!-- Phase 5A: Unified Settings Modal (Accessible from Main Menu & Pause Menu) -->
+  <aside id="settingsModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="cinema-modal settings-modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">SETTINGS</div>
+          <h2 id="settingsTitle" class="modal-title">設定</h2>
+        </div>
+        <button id="settingsCloseBtn" type="button" class="modal-close-btn" aria-label="關閉設定">✕</button>
+      </div>
+
+      <div class="settings-scroll">
+        <section class="settings-section">
+          <h3>聲音設定</h3>
+          <div class="setting-row">
+            <label for="optMasterVol">主音量</label>
+            <div class="setting-ctrl">
+              <input id="optMasterVol" type="range" min="0" max="1" step="0.05" value="1" />
+              <span id="optMasterVolVal" class="setting-val">100%</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="optAmbientVol">環境音效音量</label>
+            <div class="setting-ctrl">
+              <input id="optAmbientVol" type="range" min="0" max="1.2" step="0.05" value="1" />
+              <span id="optAmbientVolVal" class="setting-val">100%</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="optBgmVol">背景音樂（BGM）音量</label>
+            <div class="setting-ctrl">
+              <input id="optBgmVol" type="range" min="0" max="1" step="0.05" value="0.8" />
+              <span id="optBgmVolVal" class="setting-val">80%</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="optPlayerVoOn">主角語音</label>
+            <div class="setting-ctrl">
+              <input id="optPlayerVoOn" type="checkbox" checked />
+              <input id="optPlayerVoVol" type="range" min="0" max="1.2" step="0.05" value="1" aria-label="主角語音音量" />
+              <span id="optPlayerVoVolVal" class="setting-val">100%</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="optNpcVoOn">NPC 語音</label>
+            <div class="setting-ctrl">
+              <input id="optNpcVoOn" type="checkbox" checked />
+              <input id="optNpcVoVol" type="range" min="0" max="1.2" step="0.05" value="1" aria-label="NPC 語音音量" />
+              <span id="optNpcVoVolVal" class="setting-val">100%</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="optPaVol">PA 列車廣播音量</label>
+            <div class="setting-ctrl">
+              <input id="optPaVol" type="range" min="0" max="1.2" step="0.05" value="0.92" />
+              <span id="optPaVolVal" class="setting-val">92%</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3>畫質設定</h3>
+          <div class="setting-row">
+            <label for="optQuality">畫質預設</label>
+            <div class="setting-ctrl">
+              <select id="optQuality">
+                <option value="low">低（輕量陰影・穩定流暢）</option>
+                <option value="medium">中（1024 陰影・一般筆電）</option>
+                <option value="high" selected>高（2048 陰影・高解析度）</option>
+              </select>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="optFpsLimit">幀率上限（FPS）</label>
+            <div class="setting-ctrl">
+              <select id="optFpsLimit">
+                <option value="30">30 FPS（省電）</option>
+                <option value="60" selected>60 FPS（預設）</option>
+                <option value="0">不限制</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3>遊戲設定</h3>
+          <div class="setting-row">
+            <label for="optSensitivity">滑鼠靈敏度</label>
+            <div class="setting-ctrl">
+              <input id="optSensitivity" type="range" min="0.0006" max="0.0022" step="0.0001" value="0.0012" />
+              <span id="optSensitivityVal" class="setting-val">中</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="optSubtitles">顯示對話與劇情字幕</label>
+            <div class="setting-ctrl">
+              <input id="optSubtitles" type="checkbox" checked />
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="optSway">輕微行車／步行晃動</label>
+            <div class="setting-ctrl">
+              <input id="optSway" type="checkbox" checked />
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="optReduceFlashes">降低閃爍效果<br />
+              <small id="reduceFlashesHelp">第 5 節起手電筒會間歇閃爍。開啟此選項可穩定手電筒，減少車燈和怪物閃動，停用主選單閃爍與黑影。</small>
+            </label>
+            <div class="setting-ctrl">
+              <input id="optReduceFlashes" type="checkbox" aria-describedby="reduceFlashesHelp" />
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="optMenuEffects">主選單閃爍與遠處黑影演出</label>
+            <div class="setting-ctrl">
+              <input id="optMenuEffects" type="checkbox" checked />
+            </div>
+          </div>
+          <div id="optShowPerfRow" class="setting-row" hidden>
+            <label for="optShowPerf">顯示效能監控（P・Debug）</label>
+            <div class="setting-ctrl">
+              <input id="optShowPerf" type="checkbox" />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="modal-footer">
+        <button id="settingsResetBtn" type="button" class="cinema-btn ghost">重設預設設定</button>
+        <button id="settingsDoneBtn" type="button" class="cinema-btn primary">完成</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Phase 5A: Controls Modal (Strictly verified against actual supported key bindings) -->
+  <aside id="controlsModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="controlsTitle">
+    <div class="cinema-modal controls-modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">CONTROLS</div>
+          <h2 id="controlsTitle" class="modal-title">操作說明</h2>
+        </div>
+        <button id="controlsCloseBtn" type="button" class="modal-close-btn" aria-label="關閉操作說明">✕</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="ctrl-item"><kbd>左下搖桿</kbd><span>全向移動，推至外圈自動奔跑</span></div>
+        <div class="ctrl-item"><kbd>右半滑動</kbd><span>第一人稱自由轉動視角（支援邊走邊轉）</span></div>
+        <div class="ctrl-item"><kbd>互動鈕</kbd><span>乘客交談、讓座、開門、清障、檢視報紙與密碼鎖</span></div>
+        <div class="ctrl-item"><kbd>攻擊鈕</kbd><span>取得撬棍後揮擊擊退左右與上下怪手</span></div>
+        <div class="ctrl-item"><kbd>手電筒鈕</kbd><span>取得手電筒後手動開啟／關閉照明</span></div>
+        <div class="ctrl-item"><kbd>連按／長按掙脫</kbd><span>被怪手或黑影抓住時，點擊中央紅環或右側「掙脫」鈕</span></div>
+        <div class="ctrl-item"><kbd>密碼鎖</kbd><span>直接點擊數字按鍵，或點擊 ▲▼／上下滑動撥動黃銅轉盤</span></div>
+        <div class="ctrl-item"><kbd>右上 ⏸</kbd><span>暫停遊戲、調整音量與畫質設定</span></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="controlsDoneBtn" type="button" class="cinema-btn primary">返回</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Phase 5A / 5B: Manual Credits Modal (Opened from Main Menu "製作團隊") -->
+  <aside id="creditsModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="creditsModalTitle">
+    <div class="cinema-modal credits-modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">CREDITS</div>
+          <h2 id="creditsModalTitle" class="modal-title">製作團隊</h2>
+        </div>
+        <button id="creditsCloseBtn" type="button" class="modal-close-btn" aria-label="關閉製作團隊">✕</button>
+      </div>
+
+      <div class="credits-static-body">
+        <div class="credits-work-title">
+          <strong>EMU600：末班</strong>
+          <span>EMU600: LAST TRAIN</span>
+        </div>
+
+        <div class="credits-group">
+          <h4>製作團隊</h4>
+          <div class="credit-person">
+            <strong>黃筠喬</strong>
+            <p>專案統籌、遊戲開發整合、劇情設計、場景美術、3D 車廂製作、光影設計、AI 技術整合。</p>
+          </div>
+          <div class="credit-person">
+            <strong>蘇士哲</strong>
+            <p>遊戲機制顧問、故事構想、資產輔助。</p>
+          </div>
+          <div class="credit-person">
+            <strong>羅紫薰</strong>
+            <p>3D 資產建立、音效素材蒐集。</p>
+          </div>
+        </div>
+
+        <div class="credits-group">
+          <h4>指導老師</h4>
+          <div class="credit-person">
+            <strong>陳尚柏 老師</strong>
+          </div>
+        </div>
+
+        <div class="credits-group">
+          <h4>技術與 AI 輔助</h4>
+          <ul class="credit-tools">
+            <li>Blender</li>
+            <li>Three.js</li>
+            <li>ChatGPT / OpenAI Codex</li>
+            <li>Google Gemini / Antigravity</li>
+            <li>ElevenLabs</li>
+            <li>Suno AI — 原創配樂生成輔助</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="creditsDoneBtn" type="button" class="cinema-btn primary">返回主選單</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Phase 5A: Confirmation Dialog for Restart / Return to Main Menu -->
+  <aside id="confirmModal" class="modal-backdrop" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="cinema-modal confirm-modal">
+      <h2 id="confirmTitle" class="modal-title">確認操作</h2>
+      <p id="confirmBody" class="confirm-body"></p>
+      <div class="modal-footer">
+        <button id="confirmCancelBtn" type="button" class="cinema-btn ghost">取消</button>
+        <button id="confirmOkBtn" type="button" class="cinema-btn primary">確認</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Phase 5B: Cinematic Full-Screen Auto-Rolling End Credits (after Wangyun Mountain wordless fade) -->
+  <section id="endingCredits" class="ending-credits" hidden aria-label="片尾工作人員名單">
+    <div class="ending-credits-stage">
+      <div id="endingCreditsReel" class="ending-credits-reel">
+        <div class="ec-block ec-title-block">
+          <div class="ec-eyebrow">EMU600</div>
+          <h2 class="ec-main-title">末班</h2>
+          <div class="ec-en-title">EMU600: LAST TRAIN</div>
+        </div>
+
+        <div class="ec-block">
+          <div class="ec-section-label">製作團隊</div>
+          <div class="ec-person">
+            <strong>黃筠喬</strong>
+            <p>專案統籌、遊戲開發整合、劇情設計、場景美術、3D 車廂製作、光影設計、AI 技術整合。</p>
+          </div>
+          <div class="ec-person">
+            <strong>蘇士哲</strong>
+            <p>遊戲機制顧問、故事構想、資產輔助。</p>
+          </div>
+          <div class="ec-person">
+            <strong>羅紫薰</strong>
+            <p>3D 資產建立、音效素材蒐集。</p>
+          </div>
+        </div>
+
+        <div class="ec-block">
+          <div class="ec-section-label">指導老師</div>
+          <div class="ec-person">
+            <strong>陳尚柏 老師</strong>
+          </div>
+        </div>
+
+        <div class="ec-block">
+          <div class="ec-section-label">技術與 AI 輔助</div>
+          <ul class="ec-tools">
+            <li>Blender</li>
+            <li>Three.js</li>
+            <li>ChatGPT / OpenAI Codex</li>
+            <li>Google Gemini / Antigravity</li>
+            <li>ElevenLabs</li>
+            <li>Suno AI — 原創配樂生成輔助</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <button id="creditsSkipBtn" type="button" class="credits-skip-btn">跳過</button>
+  </section>
+
+  <!-- Reader Modal (standard notes + vintage Taiwanese newspaper mode) -->
+  <aside id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readingTitle">
+    <article id="readerArticle">
+      <div id="readerNewspaperHead" class="news-masthead" hidden>
+        <div class="news-meta-left">
+          <span id="newsIssueDate"></span>
+          <span id="newsIssueNum"></span>
+        </div>
+        <div id="newsPaperName" class="news-paper-name"></div>
+        <div class="news-meta-right">
+          <span id="newsRegion"></span>
+        </div>
+      </div>
+      <small id="readingKicker"></small>
+      <h2 id="readingTitle"></h2>
+      <div id="readingSubhead" class="news-subhead" hidden></div>
+      <div id="readingBodyWrap">
+        <p id="readingBody"></p>
+      </div>
+      <div class="reader-hint-row">
+        <span class="reader-hint">上下滑動可捲動閱讀完整內文</span>
+        <button id="readerCloseBtn" type="button" class="reader-close-btn">闔上並返回車廂</button>
+      </div>
+    </article>
+  </aside>
+
+  <!-- Dual Padlock Modal (Keypad #1 for Car 5 / 4-Wheel Brass Dial #2 for Car 6) -->
+  <aside id="lockModal" hidden role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div id="lockCard" class="lock-card theme-keypad">
+      <div class="lock-header">
+        <div>
+          <h3 id="lockTitle">密碼鎖</h3>
+          <p id="lockSubtitle" class="lock-subtitle"></p>
+        </div>
+        <button id="lockCloseBtn" type="button" class="lock-close" aria-label="關閉">✕</button>
+      </div>
+
+      <!-- Style 1: Steel 4-Digit Push-Button Keypad (Car 5, 0817) -->
+      <div id="lockKeypadWrap" class="lock-keypad-wrap">
+        <div id="lockKeypadDisplay" class="kp-display" aria-live="polite">
+          <span class="kp-slot">–</span>
+          <span class="kp-slot">–</span>
+          <span class="kp-slot">–</span>
+          <span class="kp-slot">–</span>
+        </div>
+        <div class="kp-grid">
+          <button type="button" data-kp="1">1</button>
+          <button type="button" data-kp="2">2</button>
+          <button type="button" data-kp="3">3</button>
+          <button type="button" data-kp="4">4</button>
+          <button type="button" data-kp="5">5</button>
+          <button type="button" data-kp="6">6</button>
+          <button type="button" data-kp="7">7</button>
+          <button type="button" data-kp="8">8</button>
+          <button type="button" data-kp="9">9</button>
+          <button type="button" data-kp-act="clear" class="kp-fn">清除</button>
+          <button type="button" data-kp="0">0</button>
+          <button type="button" data-kp-act="submit" class="kp-ok">解鎖</button>
+        </div>
+        <div class="lock-kb-hint">點擊數字鍵輸入 4 位密碼並按解鎖</div>
+      </div>
+
+      <!-- Style 2: Weathered Brass 4-Wheel Rotary Combination Padlock (Car 6, 0821) -->
+      <div id="lockDialWrap" class="lock-dial-wrap" hidden>
+        <div class="dial-shackle" aria-hidden="true"></div>
+        <div class="dial-brass-body">
+          <div id="lockDialWheels" class="dial-wheels">
+            <div class="dial-wheel active-wheel" data-wheel-idx="0">
+              <button type="button" class="dial-arrow" data-wheel="0" data-dir="-1" aria-label="第1碼向上">▲</button>
+              <div class="dial-drum">
+                <span class="dial-prev">9</span>
+                <span class="dial-cur">0</span>
+                <span class="dial-next">1</span>
+              </div>
+              <button type="button" class="dial-arrow" data-wheel="0" data-dir="1" aria-label="第1碼向下">▼</button>
+            </div>
+            <div class="dial-wheel" data-wheel-idx="1">
+              <button type="button" class="dial-arrow" data-wheel="1" data-dir="-1" aria-label="第2碼向上">▲</button>
+              <div class="dial-drum">
+                <span class="dial-prev">9</span>
+                <span class="dial-cur">0</span>
+                <span class="dial-next">1</span>
+              </div>
+              <button type="button" class="dial-arrow" data-wheel="1" data-dir="1" aria-label="第2碼向下">▼</button>
+            </div>
+            <div class="dial-wheel" data-wheel-idx="2">
+              <button type="button" class="dial-arrow" data-wheel="2" data-dir="-1" aria-label="第3碼向上">▲</button>
+              <div class="dial-drum">
+                <span class="dial-prev">9</span>
+                <span class="dial-cur">0</span>
+                <span class="dial-next">1</span>
+              </div>
+              <button type="button" class="dial-arrow" data-wheel="2" data-dir="1" aria-label="第3碼向下">▼</button>
+            </div>
+            <div class="dial-wheel" data-wheel-idx="3">
+              <button type="button" class="dial-arrow" data-wheel="3" data-dir="-1" aria-label="第4碼向上">▲</button>
+              <div class="dial-drum">
+                <span class="dial-prev">9</span>
+                <span class="dial-cur">0</span>
+                <span class="dial-next">1</span>
+              </div>
+              <button type="button" class="dial-arrow" data-wheel="3" data-dir="1" aria-label="第4碼向下">▼</button>
+            </div>
+          </div>
+          <button id="lockDialSubmit" type="button" class="dial-pull-btn">拉開黃銅鎖扣</button>
+        </div>
+        <div class="lock-kb-hint">點擊 ▲▼ 或上下滑動轉盤撥動數字，再點擊拉開鎖扣</div>
+      </div>
+
+      <p id="lockFeedback" class="lock-feedback" role="status"></p>
+    </div>
+  </aside>
+
+  <!-- Dev Quick-Jump Drawer (Tab, strictly ?debug=1 only) -->
+  <aside id="tuner" hidden aria-label="開發者章節測試面板">
+    <div class="tuner-head">
+      <strong>章節快速跳轉＆燈光檢視（Tab）</strong>
+      <button id="closeTuner" type="button">✕</button>
+    </div>
+    <div class="tuner-body">
+      <div style="display:grid;gap:6px;">
+        <button type="button" data-jump="combat_proto" style="border-color:#ff724c;color:#ffd8c8;">P1｜⚔️ v0.2 撬棍戰鬥原型（單節測試車廂）</button>
+        <button type="button" data-jump="1">1｜Car 1：坐姿醒來＆黃衣人讓座</button>
+        <button type="button" data-jump="2">2｜Car 2：阿嬤 GLB 與四組對話</button>
+        <button type="button" data-jump="3_day">3a｜Car 3：白天進場與空座位</button>
+        <button type="button" data-jump="3_night">3b｜Car 3：變夜、遺留物、手電筒與撬棍</button>
+        <button type="button" data-jump="3_door">3A｜Car 3 門 3A 前（有撬棍測 E 撬門）</button>
+        <button type="button" data-jump="3_door_nobar">3A'｜Car 3 門 3A 前（無撬棍提示測試）</button>
+        <button type="button" data-jump="4_n2">4A｜Car 4 入口（詭異廣播＋強制撞窗裂痕）</button>
+        <button type="button" data-jump="4_rack">4R｜Car 4 行李架前（測撬棍 E 清障）</button>
+        <button type="button" data-jump="4_back">4B｜Car 4 回看門 3B（測雙向返還）</button>
+        <button type="button" data-jump="5_entry">5｜Car 5 入口（左右怪手＋按鍵鎖 0817）</button>
+        <button type="button" data-jump="6_puzzle">6｜Car 6 入口（上下怪手＋轉盤鎖 0821）</button>
+        <button type="button" data-jump="7_puzzle">7｜Car 7 入口（密集怪手戰鬥高潮）</button>
+        <button type="button" data-jump="6_entry">8｜Car 8 望雲進站（N3→怪物衝鋒逃生）</button>
+        <button type="button" data-jump="7_station">7｜望雲站月台 → 望雲山參道</button>
+        <button type="button" data-jump="7_trail" style="border-color:#d8a352;color:#f7dfb4;">7T｜直達望雲山參道入口</button>
+        <button type="button" data-jump="7_trail_mid">7M｜望雲山中段（金紙／樹林）</button>
+        <button type="button" data-jump="7_trail_end">7E｜望雲山登山口（結局觸發）</button>
+        <button type="button" id="tunerTestCreditsBtn" style="border-color:#90b4c4;color:#d6eaf2;">7C｜直接預覽片尾工作人員名單</button>
+      </div>
+      <label style="margin-top:8px;">幀率上限（即時切換）
+        <select id="tunerFpsLimit">
+          <option value="30">30 FPS｜省電</option>
+          <option value="60" selected>60 FPS｜預設</option>
+          <option value="0">不限制｜效能測試</option>
+        </select>
+      </label>
+      <label style="margin-top:8px;">手動覆蓋燈光預覽
+        <select id="tunerStateSelect">
+          <option value="day_c">Day C｜白天 2.1 C 版</option>
+          <option value="night_n1">N1｜夜晚正常照明</option>
+          <option value="night_n2">N2｜黑暗探索（手電筒不自開）</option>
+          <option value="night_n3">N3｜冷白恢復</option>
+          <option value="night_n2_red">N2_red｜第五節暗紅追逐</option>
+          <option value="night_wangyun_station">Wangyun｜第七節望雲站深夜</option>
+        </select>
+      </label>
+      <button id="toggleTorchBtn" type="button">切換手電筒（F｜需已持有）</button>
+    </div>
+  </aside>
+
+  <script type="module" src="./src/main.js?v=v02mob1"></script>
+</body>
+</html>

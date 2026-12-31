@@ -1,0 +1,299 @@
+{
+  "version": "1.4.0-act4",
+  "marquee": {
+    "dayNormal": [
+      "下一站：台南　Next: Tainan",
+      "請緊握扶手　Hold the Handrail",
+      "車門關閉請勿強行進入",
+      "南線區間車　往　新市・善化"
+    ],
+    "dayGlitch": [
+      "下一站：台南　Next: Tainan",
+      "下一站：望雲　Next: Wangyun",
+      "請緊握扶手　Hold the Handrail",
+      "下一站：台南　Next: Tainan"
+    ],
+    "nightAnomaly": [
+      "終點站已到　請立即下車",
+      "本次列車已抵達終點站",
+      "請所有旅客立即下車",
+      "下一站：……"
+    ]
+  },
+  "act1": {
+    "wakeCaptions": [
+      { "at": 0.6, "duration": 3.5, "voiceEvent": "c1_wake_1", "text": "唔……我不小心睡著了嗎？" },
+      { "at": 4.2, "duration": 4.7, "voiceEvent": "c1_wake_2", "text": "終於下班了……今天真的累爆。" },
+      { "at": 9.0, "duration": 2.7, "voiceEvent": "c1_wake_3", "text": "這節人怎麼這麼多……" }
+    ],
+    "requestCaption": "黃衣乘客：「不好意思……我有點不舒服，可以讓我坐一下嗎？」",
+    "requestPrompt": "E　起身讓座",
+    "riseCaption": "我：「啊、好，沒問題，你坐。」",
+    "afterStandCaption": "這節滿到不行……再往其他車廂看看好了。",
+    "doorOpenPrompt": "E　拉開貫通門",
+    "doorPassPrompt": "穿過貫通門"
+  },
+  "act2": {
+    "enterCaption": "這邊也沒位子……再往前走一節看看吧。",
+    "riders": [
+      {
+        "id": "rider_weather",
+        "name": "靠窗乘客",
+        "carIndex": 1,
+        "localZ": 3.30,
+        "x": -0.95,
+        "lines": [
+          "乘客：「明明報晴天，山那邊的雲卻壓得好低。」",
+          "我：「難怪剛剛有人帶著雨衣。」",
+          "乘客：「南部這種天氣喔，一過站就兩個樣。」"
+        ]
+      },
+      {
+        "id": "rider_grandma",
+        "name": "提袋阿嬤",
+        "carIndex": 1,
+        "localZ": 1.30,
+        "x": 0.78,
+        "lines": [
+          "阿嬤：「唉唷，今天車上怎麼這麼多人。」",
+          "我：「這麼晚還買得到菜嗎？」",
+          "阿嬤：「巷口那攤會幫我留一把青菜。」"
+        ]
+      },
+      {
+        "id": "rider_mountain",
+        "name": "年輕乘客",
+        "carIndex": 1,
+        "localZ": -1.70,
+        "x": -0.95,
+        "lines": [
+          "乘客：「你知道這附近以前有一條登山步道嗎？」",
+          "我：「這附近也有人爬山喔？」",
+          "乘客：「聽說後來有人在山裡失蹤，現在沒什麼人去了。」"
+        ]
+      },
+      {
+        "id": "rider_station",
+        "name": "上班族乘客",
+        "carIndex": 1,
+        "localZ": -3.50,
+        "x": 0.80,
+        "lines": [
+          "乘客：「你也看到了嗎？剛才跳出的站名，我從來沒聽過。」",
+          "我：「我只看到跑馬燈閃了一下。」",
+          "乘客：「可能是我眼花。坐過頭才麻煩。」"
+        ]
+      }
+    ]
+  },
+  "act3": {
+    "enterDayCaption": "終於……右邊靠窗那裡好像還有空位。",
+    "dayDoorLockedPrompt": "先找個空位坐下",
+    "seatGuidePrompt": "往右側空座位坐下",
+    "changeBroadcast1": "廣播：「各位旅客請注意。本次列車已抵達終點站。」",
+    "changeBroadcast2": "廣播：「請所有旅客立即下車。……請立即下車。」",
+    "afterNightCaption1": "……怎麼突然全暗了？剛才車上的人呢？",
+    "afterNightCaption2": "剛剛不是說到終點了嗎……等等，那邊座位上好像有人落下東西。",
+    "backpackPrompt": "E　查看遺留的登山背包",
+    "backpackCaption1": "這誰落下的登山包……側袋裡有支手電筒，先借用一下。",
+    "backpackCaption2": "按 F 開啟／關閉手電筒",
+    "crowbarPrompt": "E　拾取地板上的撬棍",
+    "crowbarCaption": "這裡怎麼會有撬棍……說不定能拿來開門。",
+    "jammedDoorPromptNoBar": "E　查看卡住的貫通門",
+    "jammedDoorPromptWithBar": "E　用撬棍撬開貫通門",
+    "jammedDoorNoBarCaption": "嘖，門卡死了……得找個東西撬開。",
+    "jammedDoorPryingPrompt": "正在撬開貫通門……",
+    "jammedDoorPryingCaption": "唔……卡得好緊，再用力一點……",
+    "jammedDoorOpenedCaption": "終於開了……前面怎麼更暗了？",
+    "needFlashlightCaption": "前面暗成這樣……還是先找個能照明的東西吧。",
+    "car4PreviewCaption": "燈全都熄了……這車到底開去哪裡了……",
+    "clues": [
+      {
+        "id": "news",
+        "carIndex": 2,
+        "x": -1.08,
+        "y": 0.47,
+        "localZ": -1.45,
+        "reachX": 1.25,
+        "reachZ": 0.95,
+        "side": -1,
+        "title": "報紙",
+        "kicker": "地方版　／　晚刊剪報",
+        "text": "山線末班車提早收班。站務員說，雨停後還有人帶著濕透的黃雨衣來問路。剪報的日期被水漬暈開，只剩下「星期四」。"
+      },
+      {
+        "id": "notice",
+        "carIndex": 2,
+        "x": -1.11,
+        "y": 1.74,
+        "localZ": -7.072,
+        "reachX": 1.25,
+        "reachZ": 1.65,
+        "side": -1,
+        "requireGaze": true,
+        "minGazeDot": 0.72,
+        "title": "尋人啟事",
+        "kicker": "家屬協尋　／　車廂端壁影印本",
+        "text": "徵求望雲步道口當日下午的行車紀錄。四名隊員未依約返家，最後聯絡時說要搭末班車。照片下方有人用鉛筆補了一行：「請先問，他們有幾個人。」"
+      },
+      {
+        "id": "bag",
+        "carIndex": 2,
+        "x": -1.04,
+        "y": 0.48,
+        "localZ": 3.25,
+        "reachX": 1.15,
+        "reachZ": 0.95,
+        "side": -1,
+        "title": "乘客的提袋",
+        "kicker": "座位上的遺留物",
+        "text": "拉鍊拉到一半。袋口露出半張濕車票，票角還壓著座墊，提袋的人卻已經不在了。"
+      }
+    ]
+  },
+  "act4": {
+    "openingCaptions": [
+      { "at": 0.2, "duration": 4.1, "voiceEvent": "c4_enter_dark", "text": "燈全都熄了……這車到底開去哪裡了……" },
+      { "at": 4.5, "duration": 2.6, "paEvent": "pa_c4_open_1", "text": "廣播：「……不好意思……」" },
+      { "at": 7.3, "duration": 6.5, "paEvent": "pa_c4_open_2", "text": "廣播：「本次列車已抵達終點站。請旅客……不要留在車上。」" }
+    ],
+    "eerieBroadcasts": [
+      "廣播：「各位旅客請注意……本次列車已偏離原定路線，請勿靠近右側車窗……」",
+      "廣播：「下一站……望雲。……望雲站並不在本班次停靠表中……」",
+      "廣播：「請確認您身旁的乘客……是否還坐在原位上……」",
+      "廣播：「終點站已到……請攜帶隨身物品，不要留在車上……」"
+    ],
+    "rackPromptWithBar": "E　用撬棍移開倒下的行李架",
+    "rackPromptNoBar": "E　查看倒下的行李架",
+    "rackNoBarCaption": "整個行李架都砸下來了……徒手搬不動，得回去找能撬的工具。",
+    "rackClearingPrompt": "正在移開行李架……",
+    "rackClearingCaption": "唔……好重，再撐一下……",
+    "rackClearedCaption": "呼……終於挪開了，能過去了。",
+    "windowCueCaption": "右邊那扇窗……剛剛是不是有東西敲了一下？",
+    "windowPrompt": "E　查看右側車窗外",
+    "windowAfterCaption": "剛才撞到窗戶的是……黃色雨衣？！玻璃都裂開了……",
+    "exitLockedPrompt": "E　查看前方貫通門",
+    "exitLockedCaption": "前面被行李架擋住了，得先把它挪開。",
+    "allLogsCollectedCaption": "……先往前走吧。",
+    "car5EntryCaption": "燈怎麼全紅了……門還被鐵鍊鎖住了？先找找看有沒有線索……",
+    "car5FirstHandCaption": "什麼東西從旁邊伸出來了——！別過來！",
+    "car6EntryCaption": "又鎖住了……這裡怎麼感覺更不對勁了。",
+    "car7EntryCaption": "整節都是這些手……！不行，只能硬闖過去了！",
+    "logs": [
+      {
+        "id": "j2",
+        "index": 2,
+        "carIndex": 3,
+        "x": 1.08,
+        "y": 0.47,
+        "localZ": 2.97,
+        "reachX": 1.25,
+        "reachZ": 1.05,
+        "side": 1,
+        "title": "多出來的腳步",
+        "text": "13:40　雨已經停了。每次我們停下來，後面總會多踩一下。阿銘指著樹間一角黃色，說大概是別隊的雨衣。我翻了相機，只有四個人的背影。"
+      },
+      {
+        "id": "j4",
+        "index": 4,
+        "carIndex": 3,
+        "x": 1.08,
+        "y": 0.47,
+        "localZ": -3.54,
+        "reachX": 1.25,
+        "reachZ": 1.05,
+        "side": 1,
+        "title": "末班",
+        "text": "時間不詳。我聽見列車進站，卻找不到月台。口袋裡四張票全被剪過了。廣播又叫我清點人數，這回聲音是從空座位底下傳來的。"
+      }
+    ]
+  },
+  "act5": {
+    "introFlickerCaption": "前面……有什麼東西站在走道裡？燈光快撐不住了……",
+    "revealCaption": "那是什麼東西——快跑！！不要停下來！！",
+    "endlessCaption": "不對……剛才明明穿過門了，為什麼又是同一節車廂？！",
+    "stage1Caption": "走道被堵住了！用撬棍（E）撞開障礙！",
+    "stage2Caption": "牆邊和天花板伸出黑手了！跳躍（Space）、蹲下（C/Ctrl）或左右閃避！",
+    "stageMidCaption": "黑手越來越多了……左右交錯閃避，別停下來！",
+    "stage3Caption": "後面越來越近了……破障、跳躍、蹲下，撐住！",
+    "stageClimaxCaption": "前方就是出口了！衝過最後這段黑手就能逃出去！！",
+    "corridor16EnterCaption": "整節車廂都是黑手……按住 C / Ctrl 蹲下，沿著正中央爬過去！",
+    "corridor16StandWarnCaption": "頭上全是垂下來的黑手！保持蹲姿（C / Ctrl），不能站起來！",
+    "corridor16SideGrabCaption": "偏離中央被牆邊黑手抓住了！連按或長按 E 掙脫！",
+    "corridor16CeilingGrabCaption": "撞進頭頂黑手了！連按或長按 E 掙脫並蹲下前進！",
+    "corridor16ClearedCaption": "……黑手縮回去了！前方就是第六節出口，快衝出去！！",
+    "barrierPrompt": "E　用撬棍破開阻擋走道的障礙",
+    "barrierClearingPrompt": "正在用撬棍破開障礙……",
+    "barrierClearedCaption": "開了！繼續往前衝！",
+    "grabCaption": "放開我——！",
+    "qteEscapeCaption": "滾開——！",
+    "chaseDoorPrompt": "E　撞開貫通門",
+    "car6ArrivalCaption": "……沒有手了？燈也正常了……終於結束了嗎？",
+    "car6CompleteBanner": "……總算離開那幾節車廂了。"
+  },
+  "act6": {
+    "entryCaption": "……沒有手了？燈也正常了……終於結束了嗎？",
+    "decelCaption": "車在減速了……外面有月台。",
+    "broadcast1": "【車廂廣播】各位旅客您好，本次列車即將抵達終點站——望雲站。",
+    "broadcast2": "【車廂廣播】望雲站到了，左側車門已開啟——請立即下車！",
+    "monsterFlickerCaption": "……等等，前面那盞燈怎麼在閃？",
+    "monsterRevealCaption": "幹！那什麼東西？！門開了……快跑！",
+    "monsterGrabCaption": "放開我——！",
+    "monsterEscapeQteCaption": "滾開——！",
+    "monsterCrowbarStaggerCaption": "有效！趁現在衝向左側車門！",
+    "doorWaitCaption": "還沒停穩……門還打不開。",
+    "doorLockedPrompt": "列車減速中……",
+    "doorReadyGuide": "← 左側車門已開　·　直走或按 E 下車",
+    "doorExitPrompt": "E　從左側車門下車",
+    "steppingOutCaption": "哈啊……哈啊……終於逃出來了……",
+    "act7HandoffCaption": "……終於出來了。"
+  },
+  "act7": {
+    "arrivalCaption": "……車呢？剛才那班車……怎麼不見了？",
+    "exploreGuide": "",
+    "signPrompt": "E　查看站名牌",
+    "signCaption": "望雲站……？這條線明明沒有這一站啊。",
+    "trailPrompt": "E　查看步道指示牌",
+    "trailCaption": "登山步道……上面好像有燈光，難道只能往那邊走？",
+    "trailEdgeCaption": "",
+    "raincoatPrompt": "E　查看黃色雨衣",
+    "raincoatCaption": "……怎麼會掛著一件濕透的黃色雨衣？裡面是空的……",
+    "trailEnterCaption": "這麼晚了……這條山路怎麼還點著石燈？",
+    "trailMidCaption": "霧越來越濃了……等等，那是金紙？怎麼在往山上飄……",
+    "trailGuide": "",
+    "silhouetteCaption": "……前面霧裡，是不是站著一個人？",
+    "silhouetteGuide": "",
+    "silhouetteVanishCaption": "……人呢？剛才明明還在那裡的……",
+    "endingLines": [],
+    "endingPrompt": ""
+  },
+  "car1Inspectables": [
+    {
+      "id": "priority_seat",
+      "pos": [-0.95, 1.2, -6.1],
+      "radius": 1.05,
+      "prompt": "E　查看博愛座標示",
+      "title": "優先席／博愛座",
+      "kicker": "第一節車廂　／　EMU600 內裝",
+      "text": "深紫藍色織布標示出靠門與車端的博愛座區域。傍晚斜陽正從左側車窗鋪過絨布椅面，空氣裡有淡淡的冷氣與舊座椅布料味。"
+    },
+    {
+      "id": "route_map",
+      "pos": [-1.25, 1.72, 0.0],
+      "radius": 1.1,
+      "prompt": "E　查看路線圖",
+      "title": "南線區間車路線圖",
+      "kicker": "車門上方　／　停靠站資訊",
+      "text": "路線圖標示著熟悉的南部停靠站：保安、台南、大橋、永康、新市、善化……右下角貼紙邊緣略微捲起，看起來已經服役不少年頭。"
+    },
+    {
+      "id": "intercom",
+      "pos": [-1.05, 1.38, -6.95],
+      "radius": 1.0,
+      "prompt": "E　查看緊急對講機",
+      "title": "旅客緊急對講機",
+      "kicker": "車端壁面　／　安全設備",
+      "text": "金屬外殼帶著細微刮痕，紅色按鈕旁印著「緊急時按下與列車長通話」。目前指示燈安靜地亮著微弱綠光。"
+    }
+  ]
+}

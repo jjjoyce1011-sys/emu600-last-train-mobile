@@ -1,0 +1,635 @@
+{
+  "version": "1.0.0-v02-p4c",
+  "notes": "資料驅動語音設定檔：以明確 eventId 對應音檔、字幕與優先級。音檔尚未錄製時保持 available=false，前端不會發送 fetch（確保 0 404 與零卡頓）。放入 assets/audio/vo/player/ 後，將對應條目改為 available=true 或執行 tools/sync_voice_manifest.py 即可生效。",
+  "defaults": {
+    "voiceEnabled": true,
+    "voiceVolume": 1.0,
+    "subtitlesEnabled": true,
+    "duckAmbientGain": 0.72
+  },
+  "directories": {
+    "player": "./assets/audio/vo/player/",
+    "pa": "./assets/audio/vo/pa/",
+    "npc": "./assets/audio/vo/npc/"
+  },
+  "player": {
+    "c1_wake_1": {
+      "id": "vo_p_c1_01",
+      "file": "./assets/audio/vo/player/vo_p_c1_01.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": true,
+      "text": "唔……我不小心睡著了嗎？",
+      "durationSec": 3.24
+    },
+    "c1_wake_2": {
+      "id": "vo_p_c1_02",
+      "file": "./assets/audio/vo/player/vo_p_c1_02.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": true,
+      "text": "終於下班了……今天真的累爆。",
+      "durationSec": 4.44
+    },
+    "c1_wake_3": {
+      "id": "vo_p_c1_03",
+      "file": "./assets/audio/vo/player/vo_p_c1_03.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": true,
+      "text": "這節人怎麼這麼多……",
+      "durationSec": 2.35
+    },
+    "c1_rise_yield": {
+      "id": "vo_p_c1_04",
+      "file": "./assets/audio/vo/player/vo_p_c1_04.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 3000,
+      "suppressDuringBroadcast": false,
+      "text": "啊、好，沒問題，你坐。",
+      "durationSec": 2.43
+    },
+    "c1_after_stand": {
+      "id": "vo_p_c1_05",
+      "file": "./assets/audio/vo/player/vo_p_c1_05.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": true,
+      "text": "這節滿到不行……再往其他車廂看看好了。",
+      "durationSec": 4.68
+    },
+    "c2_enter": {
+      "id": "vo_p_c2_01",
+      "file": "./assets/audio/vo/player/vo_p_c2_01.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": true,
+      "text": "這邊也沒位子……再往前走一節看看吧。",
+      "durationSec": 4.75
+    },
+    "c2_weather_reply": {
+      "id": "vo_p_c2_weather_reply",
+      "file": "./assets/audio/vo/player/vo_p_c2_weather_reply.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "suppressDuringBroadcast": false,
+      "text": "我：「難怪剛剛有人帶著雨衣。」",
+      "durationSec": 2.43
+    },
+    "c2_grandma_reply": {
+      "id": "vo_p_c2_grandma_reply",
+      "file": "./assets/audio/vo/player/vo_p_c2_grandma_reply.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "suppressDuringBroadcast": false,
+      "text": "我：「這麼晚還買得到菜嗎？」",
+      "durationSec": 2.35
+    },
+    "c2_mountain_reply": {
+      "id": "vo_p_c2_mountain_reply",
+      "file": "./assets/audio/vo/player/vo_p_c2_mountain_reply.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "suppressDuringBroadcast": false,
+      "text": "我：「這附近也有人爬山喔？」",
+      "durationSec": 2.59
+    },
+    "c2_station_reply": {
+      "id": "vo_p_c2_station_reply",
+      "file": "./assets/audio/vo/player/vo_p_c2_station_reply.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "suppressDuringBroadcast": false,
+      "text": "我：「我只看到跑馬燈閃了一下。」",
+      "durationSec": 3.0
+    },
+    "c3_enter_day": {
+      "id": "vo_p_c3_01",
+      "file": "./assets/audio/vo/player/vo_p_c3_01.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": true,
+      "text": "終於……右邊靠窗那裡好像還有空位。",
+      "durationSec": 4.28
+    },
+    "c3_night_wake": {
+      "id": "vo_p_c3_02",
+      "file": "./assets/audio/vo/player/vo_p_c3_02.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "high",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": false,
+      "text": "……怎麼突然全暗了？剛才車上的人呢？",
+      "durationSec": 4.6
+    },
+    "c3_night_notice_items": {
+      "id": "vo_p_c3_03",
+      "file": "./assets/audio/vo/player/vo_p_c3_03.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4500,
+      "suppressDuringBroadcast": true,
+      "text": "剛剛不是說到終點了嗎……等等，那邊座位上好像有人落下東西。"
+    },
+    "c3_pickup_backpack": {
+      "id": "vo_p_c3_04",
+      "file": "./assets/audio/vo/player/vo_p_c3_04.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 3000,
+      "suppressDuringBroadcast": true,
+      "text": "這誰落下的登山包……側袋裡有支手電筒，先借用一下。",
+      "durationSec": 5.64
+    },
+    "c3_pickup_crowbar": {
+      "id": "vo_p_c3_05",
+      "file": "./assets/audio/vo/player/vo_p_c3_05.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 3000,
+      "suppressDuringBroadcast": true,
+      "text": "這裡怎麼會有撬棍……說不定能拿來開門。",
+      "durationSec": 4.75
+    },
+    "c3_door_jammed_nobar": {
+      "id": "vo_p_c3_06",
+      "file": "./assets/audio/vo/player/vo_p_c3_06.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 3500,
+      "suppressDuringBroadcast": true,
+      "text": "嘖，門卡死了……得找個東西撬開。"
+    },
+    "c3_door_opened": {
+      "id": "vo_p_c3_07",
+      "file": "./assets/audio/vo/player/vo_p_c3_07.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 3500,
+      "suppressDuringBroadcast": true,
+      "text": "終於開了……前面怎麼更暗了？"
+    },
+    "c4_enter_dark": {
+      "id": "vo_p_c4_01",
+      "file": "./assets/audio/vo/player/vo_p_c4_01.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": true,
+      "text": "燈全都熄了……這車到底開去哪裡了……",
+      "durationSec": 3.87
+    },
+    "c4_window_slam_after": {
+      "id": "vo_p_c4_02",
+      "file": "./assets/audio/vo/player/vo_p_c4_02.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "high",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": false,
+      "text": "剛才撞到窗戶的是……黃色雨衣？！玻璃都裂開了……",
+      "durationSec": 7.24
+    },
+    "c4_rack_cleared": {
+      "id": "vo_p_c4_03",
+      "file": "./assets/audio/vo/player/vo_p_c4_03.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 3000,
+      "suppressDuringBroadcast": true,
+      "text": "呼……終於挪開了，能過去了。"
+    },
+    "c5_enter_red": {
+      "id": "vo_p_c5_01",
+      "file": "./assets/audio/vo/player/vo_p_c5_01.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": true,
+      "text": "燈怎麼全紅了……門還被鐵鍊鎖住了？先找找看有沒有線索……",
+      "durationSec": 5.8
+    },
+    "c5_first_hand_react": {
+      "id": "vo_p_c5_02",
+      "file": "./assets/audio/vo/player/vo_p_c5_02.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "high",
+      "cooldownMs": 5000,
+      "suppressDuringBroadcast": false,
+      "text": "什麼東西從旁邊伸出來了——！別過來！",
+      "durationSec": 4.28
+    },
+    "c5_lock_unlocked": {
+      "id": "vo_p_c5_03",
+      "file": "./assets/audio/vo/player/vo_p_c5_03.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 3000,
+      "suppressDuringBroadcast": false,
+      "text": "開了！鐵鍊鬆了，快離開這節。"
+    },
+    "c6_enter": {
+      "id": "vo_p_c6_01",
+      "file": "./assets/audio/vo/player/vo_p_c6_01.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": true,
+      "text": "又鎖住了……這裡怎麼感覺更不對勁了。"
+    },
+    "c6_lock_unlocked": {
+      "id": "vo_p_c6_02",
+      "file": "./assets/audio/vo/player/vo_p_c6_02.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 3000,
+      "suppressDuringBroadcast": false,
+      "text": "終於開了……這班車到底還有幾節啊……"
+    },
+    "c7_enter_dense": {
+      "id": "vo_p_c7_01",
+      "file": "./assets/audio/vo/player/vo_p_c7_01.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "high",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": false,
+      "text": "整節都是這些手……！不行，只能硬闖過去了！",
+      "durationSec": 4.44
+    },
+    "qte_grabbed": {
+      "id": "vo_p_qte_grab",
+      "file": "./assets/audio/vo/player/vo_p_qte_grab.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "critical",
+      "cooldownMs": 1800,
+      "suppressDuringBroadcast": false,
+      "text": "放開我——！"
+    },
+    "qte_escaped": {
+      "id": "vo_p_qte_free",
+      "file": "./assets/audio/vo/player/vo_p_qte_free.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "high",
+      "cooldownMs": 1800,
+      "suppressDuringBroadcast": false,
+      "text": "滾開——！"
+    },
+    "c8_enter_calm": {
+      "id": "vo_p_c8_01",
+      "file": "./assets/audio/vo/player/vo_p_c8_01.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": true,
+      "text": "……沒有手了？燈也正常了……終於結束了嗎？",
+      "durationSec": 4.05
+    },
+    "c8_light_flicker": {
+      "id": "vo_p_c8_02",
+      "file": "./assets/audio/vo/player/vo_p_c8_02.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "high",
+      "cooldownMs": 3000,
+      "suppressDuringBroadcast": true,
+      "text": "……等等，前面那盞燈怎麼在閃？"
+    },
+    "c8_monster_reveal": {
+      "id": "vo_p_c8_03",
+      "file": "./assets/audio/vo/player/vo_p_c8_03.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "critical",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": false,
+      "text": "幹！那什麼東西？！門開了……快跑！",
+      "durationSec": 3.63
+    },
+    "c8_step_out": {
+      "id": "vo_p_c8_04",
+      "file": "./assets/audio/vo/player/vo_p_c8_04.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "high",
+      "cooldownMs": 3000,
+      "suppressDuringBroadcast": false,
+      "text": "哈啊……哈啊……終於逃出來了……",
+      "durationSec": 4.83
+    },
+    "a7_station_arrival": {
+      "id": "vo_p_a7_01",
+      "file": "./assets/audio/vo/player/vo_p_a7_01.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": false,
+      "text": "……車呢？剛才那班車……怎麼不見了？",
+      "durationSec": 3.63
+    },
+    "a7_inspect_sign": {
+      "id": "vo_p_a7_02",
+      "file": "./assets/audio/vo/player/vo_p_a7_02.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": false,
+      "text": "望雲站……？這條線明明沒有這一站啊。"
+    },
+    "a7_inspect_trail": {
+      "id": "vo_p_a7_03",
+      "file": "./assets/audio/vo/player/vo_p_a7_03.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": false,
+      "text": "登山步道……上面好像有燈光，難道只能往那邊走？"
+    },
+    "a7_inspect_raincoat": {
+      "id": "vo_p_a7_04",
+      "file": "./assets/audio/vo/player/vo_p_a7_04.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": false,
+      "text": "……怎麼會掛著一件濕透的黃色雨衣？裡面是空的……"
+    },
+    "a7_trail_enter": {
+      "id": "vo_p_a7_05",
+      "file": "./assets/audio/vo/player/vo_p_a7_05.mp3",
+      "available": false,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": false,
+      "text": "這麼晚了……這條山路怎麼還點著石燈？"
+    },
+    "a7_trail_mid_joss": {
+      "id": "vo_p_a7_06",
+      "file": "./assets/audio/vo/player/vo_p_a7_06.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "normal",
+      "cooldownMs": 4500,
+      "suppressDuringBroadcast": false,
+      "text": "霧越來越濃了……等等，那是金紙？怎麼在往山上飄……",
+      "durationSec": 5.56
+    },
+    "a7_silhouette_seen": {
+      "id": "vo_p_a7_07",
+      "file": "./assets/audio/vo/player/vo_p_a7_07.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "high",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": false,
+      "text": "……前面霧裡，是不是站著一個人？",
+      "durationSec": 3.32
+    },
+    "a7_silhouette_vanish": {
+      "id": "vo_p_a7_08",
+      "file": "./assets/audio/vo/player/vo_p_a7_08.mp3",
+      "available": true,
+      "speaker": "林（主角）",
+      "priority": "high",
+      "cooldownMs": 4000,
+      "suppressDuringBroadcast": false,
+      "text": "……人呢？剛才明明還在那裡的……",
+      "durationSec": 3.87
+    }
+  },
+  "pa": {
+    "pa_c3_change_1": {
+      "id": "vo_pa_c3_01",
+      "file": "./assets/audio/vo/pa/vo_pa_c3_01.mp3",
+      "available": true,
+      "speaker": "列車廣播",
+      "priority": "high",
+      "cooldownMs": 2000,
+      "text": "廣播：「各位旅客請注意。本次列車已抵達終點站。」",
+      "durationSec": 4.6
+    },
+    "pa_c3_change_2": {
+      "id": "vo_pa_c3_02",
+      "file": "./assets/audio/vo/pa/vo_pa_c3_02.mp3",
+      "available": true,
+      "speaker": "列車廣播",
+      "priority": "high",
+      "cooldownMs": 2000,
+      "text": "廣播：「請所有旅客立即下車。……請立即下車。」",
+      "durationSec": 5.49
+    },
+    "pa_c4_open_1": {
+      "id": "vo_pa_c4_01",
+      "file": "./assets/audio/vo/pa/vo_pa_c4_01.mp3",
+      "available": false,
+      "speaker": "列車廣播",
+      "priority": "normal",
+      "cooldownMs": 2500,
+      "text": "廣播：「……不好意思……」"
+    },
+    "pa_c4_open_2": {
+      "id": "vo_pa_c4_02",
+      "file": "./assets/audio/vo/pa/vo_pa_c4_02.mp3",
+      "available": true,
+      "speaker": "列車廣播",
+      "priority": "normal",
+      "cooldownMs": 2500,
+      "text": "廣播：「本次列車已抵達終點站。請旅客……不要留在車上。」",
+      "durationSec": 6.19
+    },
+    "pa_c4_loop_1": {
+      "id": "vo_pa_c4_03",
+      "file": "./assets/audio/vo/pa/vo_pa_c4_03.mp3",
+      "available": true,
+      "speaker": "列車廣播",
+      "priority": "low",
+      "cooldownMs": 3000,
+      "text": "廣播：「各位旅客請注意……本次列車已偏離原定路線，請勿靠近右側車窗……」",
+      "durationSec": 7.16
+    },
+    "pa_c4_loop_2": {
+      "id": "vo_pa_c4_04",
+      "file": "./assets/audio/vo/pa/vo_pa_c4_04.mp3",
+      "available": true,
+      "speaker": "列車廣播",
+      "priority": "low",
+      "cooldownMs": 3000,
+      "text": "廣播：「下一站……望雲。……望雲站並不在本班次停靠表中……」",
+      "durationSec": 7.39
+    },
+    "pa_c4_loop_3": {
+      "id": "vo_pa_c4_05",
+      "file": "./assets/audio/vo/pa/vo_pa_c4_05.mp3",
+      "available": true,
+      "speaker": "列車廣播",
+      "priority": "low",
+      "cooldownMs": 3000,
+      "text": "廣播：「請確認您身旁的乘客……是否還坐在原位上……」",
+      "durationSec": 4.44
+    },
+    "pa_c4_loop_4": {
+      "id": "vo_pa_c4_06",
+      "file": "./assets/audio/vo/pa/vo_pa_c4_06.mp3",
+      "available": false,
+      "speaker": "列車廣播",
+      "priority": "low",
+      "cooldownMs": 3000,
+      "text": "廣播：「終點站已到……請攜帶隨身物品，不要留在車上……」"
+    },
+    "pa_c8_arriving": {
+      "id": "vo_pa_c8_01",
+      "file": "./assets/audio/vo/pa/vo_pa_c8_01.mp3",
+      "available": true,
+      "speaker": "列車廣播",
+      "priority": "normal",
+      "cooldownMs": 2500,
+      "text": "【車廂廣播】各位旅客您好，本次列車即將抵達終點站——望雲站。",
+      "durationSec": 5.49
+    },
+    "pa_c8_door_open": {
+      "id": "vo_pa_c8_02",
+      "file": "./assets/audio/vo/pa/vo_pa_c8_02.mp3",
+      "available": true,
+      "speaker": "列車廣播",
+      "priority": "normal",
+      "cooldownMs": 2500,
+      "text": "【車廂廣播】望雲站到了，左側車門已開啟——請立即下車！",
+      "durationSec": 4.68
+    }
+  },
+  "npc": {
+    "npc_raincoat_request": {
+      "id": "vo_npc_raincoat_01",
+      "file": "./assets/audio/vo/npc/vo_npc_raincoat_01.mp3",
+      "available": true,
+      "speaker": "黃衣乘客",
+      "priority": "high",
+      "cooldownMs": 3000,
+      "text": "不好意思……我有點不舒服，可以讓我坐一下嗎？",
+      "durationSec": 5.88
+    },
+    "npc_c2_weather_01": {
+      "id": "vo_npc_c2_weather_01",
+      "file": "./assets/audio/vo/npc/vo_npc_c2_weather_01.mp3",
+      "available": true,
+      "speaker": "靠窗乘客",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "text": "乘客：「明明報晴天，山那邊的雲卻壓得好低。」",
+      "durationSec": 4.05
+    },
+    "npc_c2_weather_02": {
+      "id": "vo_npc_c2_weather_02",
+      "file": "./assets/audio/vo/npc/vo_npc_c2_weather_02.mp3",
+      "available": true,
+      "speaker": "靠窗乘客",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "text": "乘客：「南部這種天氣喔，一過站就兩個樣。」",
+      "durationSec": 3.47
+    },
+    "npc_c2_grandma_01": {
+      "id": "vo_npc_c2_grandma_01",
+      "file": "./assets/audio/vo/npc/vo_npc_c2_grandma_01.mp3",
+      "available": true,
+      "speaker": "提袋阿嬤",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "text": "阿嬤：「唉唷，今天車上怎麼這麼多人。」",
+      "durationSec": 3.0
+    },
+    "npc_c2_grandma_02": {
+      "id": "vo_npc_c2_grandma_02",
+      "file": "./assets/audio/vo/npc/vo_npc_c2_grandma_02.mp3",
+      "available": true,
+      "speaker": "提袋阿嬤",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "text": "阿嬤：「巷口那攤會幫我留一把青菜。」",
+      "durationSec": 2.93
+    },
+    "npc_c2_mountain_01": {
+      "id": "vo_npc_c2_mountain_01",
+      "file": "./assets/audio/vo/npc/vo_npc_c2_mountain_01.mp3",
+      "available": true,
+      "speaker": "年輕乘客",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "text": "乘客：「你知道這附近以前有一條登山步道嗎？」",
+      "durationSec": 3.08
+    },
+    "npc_c2_mountain_02": {
+      "id": "vo_npc_c2_mountain_02",
+      "file": "./assets/audio/vo/npc/vo_npc_c2_mountain_02.mp3",
+      "available": true,
+      "speaker": "年輕乘客",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "text": "乘客：「聽說後來有人在山裡失蹤，現在沒什麼人去了。」",
+      "durationSec": 4.75
+    },
+    "npc_c2_station_01": {
+      "id": "vo_npc_c2_station_01",
+      "file": "./assets/audio/vo/npc/vo_npc_c2_station_01.mp3",
+      "available": true,
+      "speaker": "上班族乘客",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "text": "乘客：「你也看到了嗎？剛才跳出的站名，我從來沒聽過。」",
+      "durationSec": 4.44
+    },
+    "npc_c2_station_02": {
+      "id": "vo_npc_c2_station_02",
+      "file": "./assets/audio/vo/npc/vo_npc_c2_station_02.mp3",
+      "available": true,
+      "speaker": "上班族乘客",
+      "priority": "normal",
+      "cooldownMs": 350,
+      "text": "乘客：「可能是我眼花。坐過頭才麻煩。」",
+      "durationSec": 3.87
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "version": "2.0.0-v02-p2c",
+  "calendarNote": "中華民國一一五年即西元 2026 年，所有報紙刊登日期、事件日期與星期已依 2026 年 8 月實際萬年曆與日報連號核對校正。",
+  "locks": {
+    "lock_car5": {
+      "id": "lock_car5",
+      "carIndex": 4,
+      "doorId": "door_5a",
+      "uiType": "keypad",
+      "code": "0817",
+      "digits": 4,
+      "title": "四位數按鍵密碼鎖",
+      "subtitle": "厚重鐵鍊封住了車門。輸入 4 位數字密碼解除鎖鏈。",
+      "lockedPrompt": "E　檢視鐵鍊與按鍵密碼鎖",
+      "wrongHint": "不對……四個數字，難道跟車上某份報紙裡的日期有關？",
+      "unlockCaption": "開了！鐵鍊鬆了，快離開這節。",
+      "unlockVoiceEvent": "c5_lock_unlocked"
+    },
+    "lock_car6": {
+      "id": "lock_car6",
+      "carIndex": 5,
+      "doorId": "door_6a",
+      "uiType": "dial",
+      "code": "0821",
+      "digits": 4,
+      "title": "四輪黃銅轉盤鎖",
+      "subtitle": "生鏽的黃銅轉盤扣住鐵鍊。撥動四組滾輪對齊 4 位數字後拉開鎖扣。",
+      "lockedPrompt": "E　檢視鐵鍊與轉盤密碼鎖",
+      "wrongHint": "拉不開……數字不對，再看看這節車廂裡留下的報紙吧。",
+      "unlockCaption": "終於開了……這班車到底還有幾節啊……",
+      "unlockVoiceEvent": "c6_lock_unlocked"
+    }
+  },
+  "newspapers": [
+    {
+      "id": "news_c5_1",
+      "lockId": "lock_car5",
+      "carIndex": 4,
+      "isKeyClue": false,
+      "hasBloodstain": false,
+      "paperName": "南臺日報",
+      "issueNumber": "第八三七四號",
+      "region": "臺南地區發行",
+      "issueDate": "中華民國一一五年 八月十六日 星期日",
+      "headline": "臺南沿線電車設備更新　提升通勤安全與準點率",
+      "subhead": "",
+      "dateline": "【臺南訊】",
+      "body": [
+        "臺鐵局今日宣布，將針對臺南地區多條沿線進行電車設備更新工程，包括號誌系統與車廂安全設施。相關工程預計於本季陸續展開，期間部分班次將調整時刻。",
+        "局方表示，更新後可進一步提升行車安全，減少延誤情形，並改善乘車舒適度，以因應日益增加的通勤需求。"
+      ],
+      "highlightDate": null,
+      "highlightStyle": null,
+      "textureUrl": "./assets/textures/newspapers/car5_01_train_upgrade.jpg",
+      "placement": { "x": -1.06, "y": 0.464, "localZ": 3.65, "side": -1, "yawJitter": 0.16, "reachX": 1.32, "reachZ": 1.15 }
+    },
+    {
+      "id": "news_c5_2",
+      "lockId": "lock_car5",
+      "carIndex": 4,
+      "isKeyClue": false,
+      "hasBloodstain": false,
+      "paperName": "南臺日報",
+      "issueNumber": "第八三七七號",
+      "region": "臺南地區發行",
+      "issueDate": "中華民國一一五年 八月十九日 星期三",
+      "headline": "連日豪雨農損擴大　市府啟動應變機制",
+      "subhead": "",
+      "dateline": "【新化訊】",
+      "body": [
+        "受連日豪雨影響，臺南地區農作物災損持續擴大，尤其以水稻與瓜果類損失最為嚴重。市府表示，已成立災害應變小組，協助農民進行勘災與後續補助申請。",
+        "氣象單位指出，本週仍有局部大雨發生的可能，呼籲農民持續留意天候變化，提前做好防範措施。"
+      ],
+      "highlightDate": null,
+      "highlightStyle": null,
+      "textureUrl": "./assets/textures/newspapers/car5_02_rain_farm.jpg",
+      "placement": { "x": 1.06, "y": 0.464, "localZ": 1.15, "side": 1, "yawJitter": -0.22, "reachX": 1.32, "reachZ": 1.15 }
+    },
+    {
+      "id": "news_c5_3",
+      "lockId": "lock_car5",
+      "carIndex": 4,
+      "isKeyClue": false,
+      "hasBloodstain": false,
+      "paperName": "南臺日報",
+      "issueNumber": "第八三七八號",
+      "region": "臺南地區發行",
+      "issueDate": "中華民國一一五年 八月二十日 星期四",
+      "headline": "南部山區再傳登山意外　呼籲民眾注意安全",
+      "subhead": "",
+      "dateline": "【玉井訊】",
+      "body": [
+        "南部山區近日再度發生登山意外，一名登山客於爬山途中因天候驟變、路況濕滑不慎受傷，所幸經搜救人員及時送醫，無生命危險。",
+        "消防單位提醒，山區天候變化快，民眾登山前應評估自身體能並留意最新氣象資訊，避免單獨入山，以策安全。"
+      ],
+      "highlightDate": null,
+      "highlightStyle": null,
+      "textureUrl": "./assets/textures/newspapers/car5_03_mountain_warn.jpg",
+      "placement": { "x": -1.06, "y": 0.464, "localZ": -1.55, "side": -1, "yawJitter": -0.14, "reachX": 1.32, "reachZ": 1.15 }
+    },
+    {
+      "id": "news_c5_key",
+      "lockId": "lock_car5",
+      "carIndex": 4,
+      "isKeyClue": true,
+      "hasBloodstain": true,
+      "paperName": "南臺日報",
+      "issueNumber": "第八三七六號",
+      "region": "臺南地區發行",
+      "issueDate": "中華民國一一五年 八月十八日 星期二",
+      "headline": "望雲站附近發現黃色雨衣　警調追查其來源與身分",
+      "subhead": "",
+      "dateline": "【南化訊】",
+      "body": [
+        "昨日（8月17日）傍晚，有民眾於望雲站後方山徑發現一件遺留的黃色雨衣，衣物上無明顯標識，周圍亦未發現其他隨身物品。警方目前已將雨衣帶回鑑識，並調閱周邊監視紀錄，以釐清其來源與可能身分。",
+        "警方呼籲，若有民眾曾於近日經過該區，或知悉相關線索，請儘速與南化分局聯繫，協助釐清事件經過。"
+      ],
+      "highlightDate": "8月17日",
+      "highlightStyle": "circle",
+      "textureUrl": "./assets/textures/newspapers/car5_04_key_raincoat.jpg",
+      "placement": { "x": 1.06, "y": 0.464, "localZ": -3.75, "side": 1, "yawJitter": 0.19, "reachX": 1.32, "reachZ": 1.15 }
+    },
+    {
+      "id": "news_c6_1",
+      "lockId": "lock_car6",
+      "carIndex": 5,
+      "isKeyClue": false,
+      "hasBloodstain": false,
+      "paperName": "府城日報",
+      "issueNumber": "第 4672 號",
+      "region": "臺南地方版",
+      "issueDate": "民國 115 年 8 月 16 日（星期日）",
+      "headline": "台南農鄉灌溉工程動工",
+      "subhead": "改善旱季缺水，預計明年底完工　｜　區間車時刻調整：望雲站增班便利山區居民",
+      "dateline": "【台南訊】",
+      "body": [
+        "為改善山線與淺山農區旱季灌溉水源不足問題，農田水利單位近日啟動多處水圳與蓄水設施改善工程，預計明年底前分階段完工，可望穩定周邊農作收成。",
+        "另鐵路單位同步公告局部區間車時刻微調，配合山區通勤需求於特定時段增停望雲站，提醒旅客搭車前留意最新時刻表。"
+      ],
+      "highlightDate": null,
+      "highlightStyle": null,
+      "textureUrl": "./assets/textures/newspapers/car6_01_irrigation.jpg",
+      "placement": { "x": 1.06, "y": 0.464, "localZ": 3.85, "side": 1, "yawJitter": -0.18, "reachX": 1.32, "reachZ": 1.15 }
+    },
+    {
+      "id": "news_c6_2",
+      "lockId": "lock_car6",
+      "carIndex": 5,
+      "isKeyClue": false,
+      "hasBloodstain": false,
+      "paperName": "府城日報",
+      "issueNumber": "第 4675 號",
+      "region": "臺南地方版",
+      "issueDate": "民國 115 年 8 月 19 日（星期三）",
+      "headline": "府城廟會遶境熱鬧登場",
+      "subhead": "信眾齊聚祈福，地方交通短暫管制　｜　連日豪雨山區土石鬆動，消防單位籲民眾暫緩登山",
+      "dateline": "【府城訊】",
+      "body": [
+        "地方年度廟會遶境活動近日於市區展開，沿途陣頭與信眾絡繹不絕，相關路段實施短暫交通疏導，整體秩序良好。",
+        "同日消防單位亦發布提醒，因連日降雨導致山區步道土石鬆動、午後易起濃霧，呼籲民眾近期暫緩進入偏遠山徑。"
+      ],
+      "highlightDate": null,
+      "highlightStyle": null,
+      "textureUrl": "./assets/textures/newspapers/car6_02_temple_fair.jpg",
+      "placement": { "x": -1.06, "y": 0.464, "localZ": 1.25, "side": -1, "yawJitter": 0.21, "reachX": 1.32, "reachZ": 1.15 }
+    },
+    {
+      "id": "news_c6_3",
+      "lockId": "lock_car6",
+      "carIndex": 5,
+      "isKeyClue": false,
+      "hasBloodstain": false,
+      "paperName": "府城日報",
+      "issueNumber": "第 4679 號",
+      "region": "臺南地方版",
+      "issueDate": "民國 115 年 8 月 23 日（星期日）",
+      "headline": "台南沿線電力設備更新",
+      "subhead": "提升行車安全，減少突發停電　｜　縣內發現疑似野生山羌，林業單位請勿餵食接近",
+      "dateline": "【台南訊】",
+      "body": [
+        "為降低夜間區間車電力系統異常與突發斷電風險，相關單位近期於台南沿線進行高壓電車線與變電設備汰換作業，確保列車供電穩定。",
+        "此外，近郊山林近日有民眾目擊疑似野生山羌出沒，林業單位提醒山友保持距離、切勿餵食或驚擾野生動物。"
+      ],
+      "highlightDate": null,
+      "highlightStyle": null,
+      "textureUrl": "./assets/textures/newspapers/car6_03_power_upgrade.jpg",
+      "placement": { "x": 1.06, "y": 0.464, "localZ": -1.75, "side": 1, "yawJitter": -0.15, "reachX": 1.32, "reachZ": 1.15 }
+    },
+    {
+      "id": "news_c6_key",
+      "lockId": "lock_car6",
+      "carIndex": 5,
+      "isKeyClue": true,
+      "hasBloodstain": true,
+      "paperName": "府城日報",
+      "issueNumber": "第 4678 號",
+      "region": "臺南地方版",
+      "issueDate": "民國 115 年 8 月 22 日（星期六）",
+      "headline": "登山客自望雲站出發後失聯",
+      "subhead": "搜救行動持續，至今仍未尋獲蹤跡　｜　山區天候不穩，提醒民眾注意安全",
+      "dateline": "【望雲訊】",
+      "body": [
+        "本月 8月21日 上午，一名男性登山客自台南鐵路望雲站下車，準備前往望雲山區進行單日登山活動，但自當日下午起便與家人失去聯繫。經通報後，消防與搜救人員隨即展開搜尋，迄今仍無所獲。",
+        "搜救單位表示，該區午後濃霧密布、視線不佳，呼籲近日曾於望雲站或步道口目擊相關行蹤之旅客儘速協助通報。"
+      ],
+      "highlightDate": "8月21日",
+      "highlightStyle": "box",
+      "textureUrl": "./assets/textures/newspapers/car6_04_key_hiker.jpg",
+      "placement": { "x": -1.06, "y": 0.464, "localZ": -4.15, "side": -1, "yawJitter": 0.24, "reachX": 1.32, "reachZ": 1.15 }
+    }
+  ]
+}

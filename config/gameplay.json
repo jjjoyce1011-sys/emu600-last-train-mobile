@@ -1,0 +1,457 @@
+{
+  "version": "2.0.0-v02-p2b",
+  "carriage": {
+    "length": 14.4,
+    "gameDesignConnectorLength": 1.4,
+    "gameDesignConnectorNote": "1.40m 為遊戲空間設計參數（保留停留、轉身、雙向開關不夾人空間），不作為 EMU600 實車精確毫米尺寸。",
+    "carCenters": [
+      0.0,
+      -15.8,
+      -31.6,
+      -47.4,
+      -63.2,
+      -79.0,
+      -94.8,
+      -110.6
+    ],
+    "connectors": [
+      {
+        "id": "conn_1_2",
+        "fromCar": 0,
+        "toCar": 1,
+        "centerZ": -7.9,
+        "length": 1.4,
+        "walkHalfWidth": 0.42,
+        "doorAZ": -7.2,
+        "doorBZ": -8.6
+      },
+      {
+        "id": "conn_2_3",
+        "fromCar": 1,
+        "toCar": 2,
+        "centerZ": -23.7,
+        "length": 1.4,
+        "walkHalfWidth": 0.42,
+        "doorAZ": -23.0,
+        "doorBZ": -24.4
+      },
+      {
+        "id": "conn_3_4",
+        "fromCar": 2,
+        "toCar": 3,
+        "centerZ": -39.5,
+        "length": 1.4,
+        "walkHalfWidth": 0.42,
+        "doorAZ": -38.8,
+        "doorBZ": -40.2
+      },
+      {
+        "id": "conn_4_5",
+        "fromCar": 3,
+        "toCar": 4,
+        "centerZ": -55.3,
+        "length": 1.4,
+        "walkHalfWidth": 0.42,
+        "doorAZ": -54.6,
+        "doorBZ": -56.0
+      },
+      {
+        "id": "conn_5_6",
+        "fromCar": 4,
+        "toCar": 5,
+        "centerZ": -71.1,
+        "length": 1.4,
+        "walkHalfWidth": 0.44,
+        "doorAZ": -70.4,
+        "doorBZ": -71.8
+      },
+      {
+        "id": "conn_6_7",
+        "fromCar": 5,
+        "toCar": 6,
+        "centerZ": -86.9,
+        "length": 1.4,
+        "walkHalfWidth": 0.44,
+        "doorAZ": -86.2,
+        "doorBZ": -87.6
+      },
+      {
+        "id": "conn_7_8",
+        "fromCar": 6,
+        "toCar": 7,
+        "centerZ": -102.7,
+        "length": 1.4,
+        "walkHalfWidth": 0.44,
+        "doorAZ": -102.0,
+        "doorBZ": -103.4
+      }
+    ],
+    "doors": [
+      {
+        "id": "door_1a",
+        "label": "貫通門 1A",
+        "fromPlusZLabel": "進入車間連通道",
+        "fromMinusZLabel": "返回第一節",
+        "atZ": -7.2,
+        "visualZ": -7.095,
+        "isConnectorDoor": true,
+        "carIndex": 0
+      },
+      {
+        "id": "door_1b",
+        "label": "貫通門 1B",
+        "fromPlusZLabel": "進入第二節",
+        "fromMinusZLabel": "進入車間連通道",
+        "atZ": -8.6,
+        "visualZ": -8.705,
+        "isConnectorDoor": true,
+        "carIndex": 1
+      },
+      {
+        "id": "door_2a",
+        "label": "貫通門 2A",
+        "fromPlusZLabel": "進入車間連通道",
+        "fromMinusZLabel": "返回第二節",
+        "atZ": -23.0,
+        "visualZ": -22.895,
+        "isConnectorDoor": true,
+        "carIndex": 1
+      },
+      {
+        "id": "door_2b",
+        "label": "貫通門 2B",
+        "fromPlusZLabel": "進入第三節",
+        "fromMinusZLabel": "進入車間連通道",
+        "atZ": -24.4,
+        "visualZ": -24.505,
+        "isConnectorDoor": true,
+        "carIndex": 2
+      },
+      {
+        "id": "door_3a",
+        "label": "貫通門 3A",
+        "fromPlusZLabel": "進入車間連通道",
+        "fromMinusZLabel": "返回第三節",
+        "atZ": -38.8,
+        "visualZ": -38.695,
+        "isConnectorDoor": true,
+        "carIndex": 2,
+        "isAct3JammedDoor": true
+      },
+      {
+        "id": "door_3b",
+        "label": "貫通門 3B",
+        "fromPlusZLabel": "進入第四節",
+        "fromMinusZLabel": "進入車間連通道",
+        "atZ": -40.2,
+        "visualZ": -40.305,
+        "isConnectorDoor": true,
+        "carIndex": 3,
+        "isAct4EntryDoor": true
+      },
+      {
+        "id": "door_4a",
+        "label": "貫通門 4A",
+        "fromPlusZLabel": "進入車間連通道",
+        "fromMinusZLabel": "返回第四節",
+        "atZ": -54.6,
+        "visualZ": -54.495,
+        "isConnectorDoor": true,
+        "carIndex": 3,
+        "isAct4ExitDoor": true
+      },
+      {
+        "id": "door_4b",
+        "label": "貫通門 4B",
+        "fromPlusZLabel": "進入第五節",
+        "fromMinusZLabel": "進入車間連通道",
+        "atZ": -56.0,
+        "visualZ": -56.105,
+        "isConnectorDoor": true,
+        "carIndex": 4,
+        "isAct5EntryDoor": true
+      },
+      {
+        "id": "door_5a",
+        "label": "貫通門 5A",
+        "fromPlusZLabel": "進入車間連通道",
+        "fromMinusZLabel": "返回第五節",
+        "atZ": -70.4,
+        "visualZ": -70.295,
+        "isConnectorDoor": true,
+        "carIndex": 4,
+        "padlockId": "lock_car5"
+      },
+      {
+        "id": "door_5b",
+        "label": "貫通門 5B",
+        "fromPlusZLabel": "進入第六節",
+        "fromMinusZLabel": "進入車間連通道",
+        "atZ": -71.8,
+        "visualZ": -71.905,
+        "isConnectorDoor": true,
+        "carIndex": 5
+      },
+      {
+        "id": "door_6a",
+        "label": "貫通門 6A",
+        "fromPlusZLabel": "進入車間連通道",
+        "fromMinusZLabel": "返回第六節",
+        "atZ": -86.2,
+        "visualZ": -86.095,
+        "isConnectorDoor": true,
+        "carIndex": 5,
+        "padlockId": "lock_car6"
+      },
+      {
+        "id": "door_6b",
+        "label": "貫通門 6B",
+        "fromPlusZLabel": "進入第七節",
+        "fromMinusZLabel": "進入車間連通道",
+        "atZ": -87.6,
+        "visualZ": -87.705,
+        "isConnectorDoor": true,
+        "carIndex": 6
+      },
+      {
+        "id": "door_7a",
+        "label": "貫通門 7A",
+        "fromPlusZLabel": "進入車間連通道",
+        "fromMinusZLabel": "返回第七節",
+        "atZ": -102.0,
+        "visualZ": -101.895,
+        "isConnectorDoor": true,
+        "carIndex": 6
+      },
+      {
+        "id": "door_7b",
+        "label": "貫通門 7B",
+        "fromPlusZLabel": "進入第八節",
+        "fromMinusZLabel": "進入車間連通道",
+        "atZ": -103.4,
+        "visualZ": -103.505,
+        "isConnectorDoor": true,
+        "isAct6EntryDoor": true,
+        "carIndex": 7
+      }
+    ],
+    "innerHalfWidth": 1.41,
+    "outerHalfWidth": 1.49,
+    "ceilingHeight": 2.42,
+    "aisleWalkHalfWidth": 0.58,
+    "doorHalfOpening": 0.34,
+    "rearLimitZ": 6.62,
+    "frontLimitZ": -117.1
+  },
+  "player": {
+    "startSeated": true,
+    "seatedPos": {
+      "x": -0.98,
+      "y": 1.13,
+      "z": 2.5
+    },
+    "seatedLook": {
+      "yaw": -1.38,
+      "pitch": -0.04
+    },
+    "standTargetX": -0.24,
+    "seatedEyeHeight": 1.13,
+    "standingEyeHeight": 1.51,
+    "crouchEyeHeight": 0.88,
+    "riseDuration": 0.95,
+    "walkSpeed": 2.38,
+    "sprintMultiplier": 1.5,
+    "chaseWalkSpeed": 3.15,
+    "chaseSprintMultiplier": 1.48,
+    "jumpVelocity": 4.3,
+    "gravity": 16.5,
+    "fov": 56,
+    "bobAmplitude": 0.011,
+    "bobFrequency": 9.2,
+    "trainSwayAmplitude": 0.004,
+    "maxCarriageEyeY": 2.14,
+    "maxDoorConnectorEyeY": 1.82
+  },
+  "doors": {
+    "interactDistanceZ": 1.4,
+    "connectorInteractDistanceZ": 1.15,
+    "chaseInteractDistanceZ": 2.45,
+    "chaseConnectorInteractDistanceZ": 1.45,
+    "interactHalfWidthX": 0.6,
+    "openSpeed": 1.55,
+    "closeSpeed": 1.28,
+    "chaseOpenSpeed": 4.6,
+    "chaseCloseSpeed": 2.8,
+    "maxSlideOffset": 0.92,
+    "closePastThresholdDist": 0.68,
+    "connectorClosePastThresholdDist": 0.6,
+    "reopenNearThresholdDist": 0.48
+  },
+  "acts": {
+    "v02Flow": {
+      "enabled": true,
+      "phase": "2B",
+      "carMap": {
+        "act1Car": 0,
+        "act2Car": 1,
+        "act3Car": 2,
+        "obstacleCar": 3,
+        "leftRightCar": 4,
+        "upDownCar": 5,
+        "denseCar": 6,
+        "escapeCar": 7
+      }
+    },
+    "wakeDuration": 12.0,
+    "yellowWalkStart": 6.8,
+    "yellowWalkEnd": 11.8,
+    "act3EmptySeat": {
+      "carIndex": 2,
+      "localZ": -1.8,
+      "radiusZ": 1.12,
+      "minX": 0.1
+    },
+    "act3ChangeDuration": 5.0,
+    "act3NightSwitchAt": 3.65,
+    "act3Backpack": {
+      "carIndex": 2,
+      "x": 1.02,
+      "localZ": 1.7,
+      "reachZ": 1.15,
+      "minX": 0.05
+    },
+    "act3Crowbar": {
+      "carIndex": 2,
+      "x": -0.46,
+      "localZ": -3.85,
+      "reachX": 0.9,
+      "reachZ": 0.95
+    },
+    "act3PrySeconds": 1.45,
+    "act2RiderReachZ": 0.95,
+    "act4Rack": {
+      "carIndex": 3,
+      "localZ": -2.25,
+      "blockHalfZ": 0.46,
+      "interactReachZ": 1.38,
+      "clearSeconds": 1.15
+    },
+    "act4WindowScare": {
+      "carIndex": 3,
+      "localZ": 1.58,
+      "cueLocalZ": 4.65,
+      "autoTriggerLocalZ": 2.3,
+      "forced": true,
+      "interactReachZ": 1.08,
+      "minX": 0.1,
+      "focusDuration": 0.44,
+      "approachDuration": 0.18,
+      "pressedDuration": 0.54,
+      "flyDuration": 0.64
+    },
+    "act4Broadcast": {
+      "firstAt": 12.2,
+      "interval": 13.5
+    },
+    "act4RequiredLogs": 0,
+    "act5": {
+      "revealTriggerLocalZ": 2.6,
+      "introFlickerDuration": 1.35,
+      "revealFlashDuration": 0.42,
+      "monsterMinSafeDist": 2.45,
+      "monsterChaseDist": 6.4,
+      "monsterCatchupSpeed": 4.2,
+      "barriers": [],
+      "hands": [],
+      "qte": {
+        "tapGain": 0.22,
+        "holdRate": 0.62,
+        "decayRate": 0.08,
+        "escapeImmunitySeconds": 1.4,
+        "missSlowDuration": 0.85,
+        "missSlowFactor": 0.58
+      },
+      "corridor16": {
+        "carIndex": 6,
+        "tunnelStartLocalZ": 4.8,
+        "tunnelEndLocalZ": -4.6,
+        "standBlockLocalZ": 4.55,
+        "safeHalfX": 0.24,
+        "maxTunnelEyeY": 1.06,
+        "standGrabDelay": 0.42,
+        "exitCalmLocalZ": -4.75
+      }
+    },
+    "act6": {
+      "carIndex": 7,
+      "decelerationDuration": 8.5,
+      "broadcast1At": 4.3,
+      "broadcast2At": 10.1,
+      "doorUnlockAt": 10.1,
+      "monsterRevealAt": 12.2,
+      "monsterTriggerLocalZ": 1.2,
+      "monsterMinSafeElapsed": 5.5,
+      "monsterStartLocalZ": -6.35,
+      "monsterChargeSpeed": 3.15,
+      "monsterFlickerDuration": 0.95,
+      "monsterPauseDuration": 0.55,
+      "exitDoor": {
+        "side": -1,
+        "x": -1.36,
+        "localZ": 0.0,
+        "reachZ": 1.85,
+        "maxX": 0.15,
+        "autoEscapeX": -0.54,
+        "autoEscapeHalfZ": 0.85
+      },
+      "exitFadeDuration": 1.25
+    },
+    "act7": {
+      "originZ": -420.0,
+      "spawn": {
+        "x": 0.42,
+        "localZ": 11.4,
+        "yaw": 0.14,
+        "pitch": -0.02
+      },
+      "platformBounds": {
+        "minX": -2.25,
+        "maxX": 1.28,
+        "minLocalZ": -14.2,
+        "maxLocalZ": 12.8
+      },
+      "trailBounds": {
+        "minX": -3.7,
+        "minLocalZ": -6.2,
+        "maxLocalZ": 0.8
+      },
+      "pillars": [
+        { "x": -0.95, "localZ": 11.4, "radius": 0.22 },
+        { "x": -0.95, "localZ": 6.6, "radius": 0.22 },
+        { "x": -0.95, "localZ": 1.8, "radius": 0.22 },
+        { "x": -0.95, "localZ": -2.8, "radius": 0.22 },
+        { "x": -0.95, "localZ": -7.2, "radius": 0.24 }
+      ],
+      "interactables": {
+        "sign": { "x": -2.26, "y": 1.9, "localZ": 8.35, "radius": 3.4 },
+        "trail": { "x": -2.2, "y": 1.7, "localZ": -1.2, "radius": 3.5 },
+        "raincoat": { "x": -0.95, "y": 1.32, "localZ": -7.02, "radius": 2.9 }
+      },
+      "trailEnterLocalZ": -11.0,
+      "trailMidLocalZ": -28.0,
+      "silhouetteTriggerLocalZ": -46.8,
+      "endingTriggerLocalZ": -51.0,
+      "silhouetteHoldSeconds": 4.5,
+      "vanishDuration": 2.3,
+      "endingFadeDuration": 2.4
+    }
+  },
+  "exterior": {
+    "cruiseSpeed": 6.5,
+    "sunSway": false
+  },
+  "audio": {
+    "masterVolume": 0.65,
+    "ambientHumEnabled": true
+  }
+}

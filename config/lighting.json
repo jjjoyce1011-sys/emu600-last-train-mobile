@@ -1,0 +1,274 @@
+{
+  "version": "2.2.1-night-validation",
+  "activeState": "day_c",
+  "renderer": {
+    "toneMapping": "ACESFilmic",
+    "exposure": 0.78,
+    "maxPixelRatio": 1.75,
+    "shadowMapSize": 2048
+  },
+  "flashlight": {
+    "color": "#f8f1e5",
+    "intensity": 17.0,
+    "distance": 16.5,
+    "angle": 0.215,
+    "penumbra": 0.40,
+    "decay": 1.30,
+    "spillIntensity": 1.35,
+    "spillAngle": 0.78,
+    "spillDistance": 6.5,
+    "pitchDown": -0.018,
+    "shadowMapSize": 1024,
+    "offset": [0.025, -0.035, -0.06]
+  },
+  "states": {
+    "day_c": {
+      "id": "day_c",
+      "storyActs": "第一節、第二節、第三節異變前",
+      "label": "Day｜白天（已驗收 2.1 C 版）",
+      "shortLabel": "白天 2.1 C 版",
+      "isNight": false,
+      "envMode": "day",
+      "exposure": 0.78,
+      "defaultFlashlight": false,
+      "hdri": {
+        "path": "./assets/hdri/evening_road_01_puresky_2k.hdr",
+        "envIntensity": 0.33,
+        "bgIntensity": 0.82,
+        "rotationY": 2.15
+      },
+      "backgroundColor": "#14181c",
+      "sun": {
+        "enabled": true,
+        "color": "#ffc98f",
+        "intensity": 4.10,
+        "direction": [-0.88, 0.31, 0.36],
+        "shadowBias": -0.00022,
+        "shadowNormalBias": 0.015
+      },
+      "hemi": {
+        "skyColor": "#98abc1",
+        "groundColor": "#88745e",
+        "intensity": 0.57
+      },
+      "fluorescent": {
+        "emissiveColor": "#eef4f1",
+        "emissiveIntensity": 0.78,
+        "tubePattern": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "flickerIndices": [],
+        "zoneLights": [
+          { "z": -5.2, "color": "#f6f2e8", "intensity": 0.18, "distance": 5.6 },
+          { "z": -1.7, "color": "#f6f2e8", "intensity": 0.18, "distance": 5.6 },
+          { "z":  1.8, "color": "#f6f2e8", "intensity": 0.18, "distance": 5.6 },
+          { "z":  5.2, "color": "#f6f2e8", "intensity": 0.18, "distance": 5.6 }
+        ]
+      },
+      "ao": { "intensity": 1.03 },
+      "sunShafts": { "enabled": true, "color": "#ffd194", "opacity": 0.056 },
+      "fog": { "color": "#ccc4b8", "near": 50, "far": 235 },
+      "glass": { "color": "#c8d9dd", "opacity": 0.12, "roughness": 0.10, "metalness": 0.16, "envMapIntensity": 1.5 },
+      "floorColor": "#5a574f",
+      "floorRoughness": 0.57,
+      "emergencyRedStrip": false
+    },
+
+    "night_n1": {
+      "id": "night_n1",
+      "storyActs": "第三節異變後、第四節前期探索",
+      "label": "N1｜夜晚正常照明（部分冷白燈、空蕩不安）",
+      "shortLabel": "N1 夜晚正常",
+      "isNight": true,
+      "envMode": "night_cool",
+      "exposure": 0.94,
+      "defaultFlashlight": false,
+      "hdri": { "envIntensity": 0.55, "bgIntensity": 0.0 },
+      "backgroundColor": "#020407",
+      "sun": { "enabled": false, "color": "#000000", "intensity": 0.0, "direction": [-0.88, 0.31, 0.36] },
+      "hemi": {
+        "skyColor": "#668ba8",
+        "groundColor": "#2f3e49",
+        "intensity": 0.42
+      },
+      "fluorescent": {
+        "emissiveColor": "#d8f0f6",
+        "emissiveIntensity": 1.55,
+        "tubePattern": [
+          0.0, 0.0, 1.0, 0.0, 0.18, 0.0, 0.0, 0.0,
+          0.0, 0.95, 0.0, 1.0, 0.0, 0.95, 0.24, 0.0
+        ],
+        "flickerIndices": [4, 14],
+        "zoneLights": [
+          { "z": -5.4, "color": "#bfe0eb", "intensity": 0.75, "distance": 7.5 },
+          { "z": -1.8, "color": "#cce7fb", "intensity": 2.85, "distance": 8.8 },
+          { "z":  1.8, "color": "#cce7fb", "intensity": 2.55, "distance": 8.5 },
+          { "z":  5.4, "color": "#b4d6e0", "intensity": 0.65, "distance": 7.0 }
+        ]
+      },
+      "ao": { "intensity": 1.12 },
+      "sunShafts": { "enabled": false, "color": "#000000", "opacity": 0.0 },
+      "fog": { "color": "#030609", "near": 15, "far": 68 },
+      "glass": { "color": "#05090e", "opacity": 0.42, "roughness": 0.035, "metalness": 0.80, "envMapIntensity": 1.35 },
+      "floorColor": "#757d7d",
+      "floorRoughness": 0.40,
+      "emergencyRedStrip": false
+    },
+
+    "night_n2": {
+      "id": "night_n2",
+      "storyActs": "第四節後期異常、第五節追逐基礎",
+      "label": "N2｜燈光故障黑暗車廂（手電筒主照明）",
+      "shortLabel": "N2 黑暗＋手電筒",
+      "isNight": true,
+      "envMode": "night_dark",
+      "exposure": 0.96,
+      "defaultFlashlight": false,
+      "hdri": { "envIntensity": 0.18, "bgIntensity": 0.0 },
+      "backgroundColor": "#010204",
+      "sun": { "enabled": false, "color": "#000000", "intensity": 0.0, "direction": [-0.88, 0.31, 0.36] },
+      "hemi": {
+        "skyColor": "#3b556b",
+        "groundColor": "#223040",
+        "intensity": 0.21
+      },
+      "fluorescent": {
+        "emissiveColor": "#bad8e2",
+        "emissiveIntensity": 0.90,
+        "tubePattern": [
+          0.30, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+          0.0, 0.0, 0.14, 0.0, 0.0, 0.0, 0.0, 0.0
+        ],
+        "flickerIndices": [0, 10],
+        "zoneLights": [
+          { "z": -5.8, "color": "#9ec2ce", "intensity": 0.55, "distance": 6.2 },
+          { "z": -1.7, "color": "#5a768c", "intensity": 0.12, "distance": 4.5 },
+          { "z":  1.8, "color": "#5a768c", "intensity": 0.08, "distance": 4.2 },
+          { "z":  5.2, "color": "#3d525e", "intensity": 0.03, "distance": 4.0 }
+        ]
+      },
+      "ao": { "intensity": 1.11 },
+      "sunShafts": { "enabled": false, "color": "#000000", "opacity": 0.0 },
+      "fog": { "color": "#020305", "near": 9, "far": 44 },
+      "glass": { "color": "#030508", "opacity": 0.38, "roughness": 0.035, "metalness": 0.82, "envMapIntensity": 1.15 },
+      "floorColor": "#767e7e",
+      "floorRoughness": 0.36,
+      "emergencyRedStrip": false
+    },
+
+    "night_n3": {
+      "id": "night_n3",
+      "storyActs": "第六節追逐結束後、抵達望雲站前",
+      "label": "N3｜異常恢復冷白車廂（明亮冷白、不自然的正常）",
+      "shortLabel": "N3 冷白恢復",
+      "isNight": true,
+      "envMode": "night_bright",
+      "exposure": 0.94,
+      "defaultFlashlight": false,
+      "hdri": { "envIntensity": 0.78, "bgIntensity": 0.0 },
+      "backgroundColor": "#020509",
+      "sun": { "enabled": false, "color": "#000000", "intensity": 0.0, "direction": [-0.88, 0.31, 0.36] },
+      "hemi": {
+        "skyColor": "#a8ccd8",
+        "groundColor": "#4c6167",
+        "intensity": 0.72
+      },
+      "fluorescent": {
+        "emissiveColor": "#e8f8fd",
+        "emissiveIntensity": 1.85,
+        "tubePattern": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "flickerIndices": [],
+        "zoneLights": [
+          { "z": -5.2, "color": "#e2f5fb", "intensity": 4.35, "distance": 10.5 },
+          { "z": -1.7, "color": "#e2f5fb", "intensity": 4.65, "distance": 10.8 },
+          { "z":  1.8, "color": "#e2f5fb", "intensity": 4.65, "distance": 10.8 },
+          { "z":  5.2, "color": "#e2f5fb", "intensity": 4.35, "distance": 10.5 }
+        ]
+      },
+      "ao": { "intensity": 0.95 },
+      "sunShafts": { "enabled": false, "color": "#000000", "opacity": 0.0 },
+      "fog": { "color": "#03070b", "near": 18, "far": 78 },
+      "glass": { "color": "#060b11", "opacity": 0.45, "roughness": 0.035, "metalness": 0.80, "envMapIntensity": 1.45 },
+      "floorColor": "#7c8686",
+      "floorRoughness": 0.82,
+      "emergencyRedStrip": false
+    },
+
+    "night_n2_red": {
+      "id": "night_n2_red",
+      "storyActs": "（預留）第五節怪物現身閃光後暗紅追逐",
+      "label": "N2_red｜（預留）第五節暗紅緊急燈預設",
+      "shortLabel": "N2_red 暗紅預留",
+      "isNight": true,
+      "envMode": "night_red",
+      "exposure": 0.94,
+      "defaultFlashlight": false,
+      "hdri": { "envIntensity": 0.38, "bgIntensity": 0.0 },
+      "backgroundColor": "#040102",
+      "sun": { "enabled": false, "color": "#000000", "intensity": 0.0, "direction": [-0.88, 0.31, 0.36] },
+      "hemi": {
+        "skyColor": "#722029",
+        "groundColor": "#29161c",
+        "intensity": 0.22
+      },
+      "fluorescent": {
+        "emissiveColor": "#ff2d1f",
+        "emissiveIntensity": 0.60,
+        "tubePattern": [
+          0.38, 0.0, 0.0, 0.14, 0.0, 0.0, 0.18, 0.0,
+          0.38, 0.0, 0.14, 0.0, 0.0, 0.14, 0.0, 0.0
+        ],
+        "flickerIndices": [0, 3, 8, 10],
+        "zoneLights": [
+          { "z": -5.6, "color": "#e61d14", "intensity": 0.85, "distance": 9.5 },
+          { "z": -1.7, "color": "#c41812", "intensity": 0.35, "distance": 8.2 },
+          { "z":  1.8, "color": "#ab140f", "intensity": 0.28, "distance": 7.8 },
+          { "z":  5.2, "color": "#8f100c", "intensity": 0.22, "distance": 7.2 }
+        ]
+      },
+      "ao": { "intensity": 1.16 },
+      "sunShafts": { "enabled": false, "color": "#000000", "opacity": 0.0 },
+      "fog": { "color": "#080203", "near": 8, "far": 40 },
+      "glass": { "color": "#0a0304", "opacity": 0.42, "roughness": 0.04, "metalness": 0.80, "envMapIntensity": 1.35 },
+      "floorColor": "#747878",
+      "floorRoughness": 0.63,
+      "emergencyRedStrip": true
+    },
+
+    "night_wangyun_station": {
+      "id": "night_wangyun_station",
+      "storyActs": "第七節：望雲站深夜濕潤月台（冷白略帶綠日光燈＋山霧夜空）",
+      "label": "Act 7｜望雲站深夜月台",
+      "shortLabel": "望雲站深夜",
+      "isNight": true,
+      "envMode": "night_station",
+      "exposure": 1.00,
+      "defaultFlashlight": false,
+      "hdri": { "envIntensity": 0.62, "bgIntensity": 0.0 },
+      "backgroundColor": "#060b0c",
+      "sun": { "enabled": false, "color": "#000000", "intensity": 0.0, "direction": [-0.88, 0.31, 0.36] },
+      "hemi": {
+        "skyColor": "#456860",
+        "groundColor": "#141c1b",
+        "intensity": 0.42
+      },
+      "fluorescent": {
+        "emissiveColor": "#c8fae2",
+        "emissiveIntensity": 1.4,
+        "tubePattern": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "flickerIndices": [],
+        "zoneLights": [
+          { "x": -1.25, "y": 3.05, "z":  8.8, "color": "#c9fae3", "intensity": 7.6, "distance": 16.5 },
+          { "x": -1.25, "y": 3.05, "z":  2.4, "color": "#bff5dc", "intensity": 7.4, "distance": 16.5 },
+          { "x": -1.35, "y": 3.08, "z": -5.6, "color": "#b4edd3", "intensity": 7.8, "distance": 18.0 },
+          { "x":  0.15, "y": 3.65, "z": -13.2, "color": "#9adac2", "intensity": 6.4, "distance": 19.5 }
+        ]
+      },
+      "ao": { "intensity": 0.95 },
+      "sunShafts": { "enabled": false, "color": "#000000", "opacity": 0.0 },
+      "fog": { "color": "#091112", "near": 6.0, "far": 44 },
+      "glass": { "color": "#060b11", "opacity": 0.45, "roughness": 0.035, "metalness": 0.80, "envMapIntensity": 1.45 },
+      "floorColor": "#7c8686",
+      "floorRoughness": 0.28,
+      "emergencyRedStrip": false
+    }
+  }
+}
