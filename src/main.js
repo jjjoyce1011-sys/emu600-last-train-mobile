@@ -18,7 +18,7 @@ import { loadNewspaperProps } from './world/newspaperProps.js?v=v02p2c';
 import { buildChainLockProps } from './world/chainLockProps.js?v=v02p2c';
 import { createLockModal } from './ui/lockModal.js?v=v02p2c';
 import { createMainMenuStage } from './ui/mainMenuStage.js?v=v02p5a2';
-import { createMobileControls } from './ui/mobileControls.js?v=v02mob1';
+import { createMobileControls } from './ui/mobileControls.js?v=v02mob2';
 import { AudioManager } from './core/audio.js?v=v02p5c3';
 import { createLoadCoordinator } from './core/assetLoader.js?v=v02p6e';
 import { StoryController } from './core/storyController.js?v=v02p6b';
@@ -999,13 +999,14 @@ async function boot() {
     syncMobileControlsVisibility();
   });
 
-  // Always-enabled dedicated Mobile / Tablet Multi-Touch Controller
+  // Always-enabled dedicated Mobile / Tablet Multi-Touch Controller (2×2 right buttons + enlarged joystick)
   mobileControls = createMobileControls({
     rootEl: $('mobileControls'),
     lookZoneEl: $('mLookZone'),
     joyZoneEl: $('mJoyZone'),
     joyBaseEl: $('mJoyBase'),
     joyKnobEl: $('mJoyKnob'),
+    btnSprint: $('mBtnSprint'),
     btnInteract: $('mBtnInteract'),
     btnFlashlight: $('mBtnFlashlight'),
     btnAttack: $('mBtnAttack'),
@@ -1018,6 +1019,43 @@ async function boot() {
     onToggleFlashlight: () => controller.toggleFlashlight(false),
     onPause: () => pauseGame()
   });
+
+  // Strict iOS / iPadOS WebKit & Android double-tap zoom + pinch-zoom blocker
+  // Preserves smooth scrolling inside #readingBodyWrap and native clicks on modal buttons!
+  (() => {
+    const preventZoom = (e) => e.preventDefault();
+    document.addEventListener('gesturestart', preventZoom, { passive: false });
+    document.addEventListener('gesturechange', preventZoom, { passive: false });
+    document.addEventListener('gestureend', preventZoom, { passive: false });
+    document.addEventListener('dblclick', preventZoom, { passive: false });
+
+    const ALLOW_TOUCHEND_SELECTOR =
+      '#readingBodyWrap, #readingBodyWrap *, #readerArticle button, #lockModal button, ' +
+      '.cinema-modal button, .cinema-modal input, .cinema-modal select, .cinema-modal label, ' +
+      '#mainMenu button, #pauseMenu button, #rotateOverlay button, #creditsSkipBtn';
+
+    let lastTouchEndMs = 0;
+    document.addEventListener('touchend', (e) => {
+      const now = performance.now();
+      const target = e.target;
+      const inAllowedUi = Boolean(target && typeof target.closest === 'function' && target.closest(ALLOW_TOUCHEND_SELECTOR));
+      if (now - lastTouchEndMs < 350 && !inAllowedUi) {
+        e.preventDefault();
+      }
+      lastTouchEndMs = now;
+    }, { passive: false });
+
+    // Block multi-finger pinch zoom on canvas/HUD while allowing normal two-finger joystick+look
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length > 1) {
+        const target = e.target;
+        const inScrollBody = Boolean(target && typeof target.closest === 'function' && target.closest('#readingBodyWrap'));
+        if (!inScrollBody) {
+          e.preventDefault();
+        }
+      }
+    }, { passive: false });
+  })();
 
   // Clear stuck inputs on blur without auto-pausing from Pointer Lock
   window.addEventListener('blur', () => {
@@ -1088,6 +1126,7 @@ async function boot() {
       p.textContent = item.text || '';
       bodyWrap.appendChild(p);
     }
+    bodyWrap.scrollTop = 0;
     readerEl.hidden = false;
     exitPointerLockForUi();
     syncMobileControlsVisibility();
@@ -1100,10 +1139,21 @@ async function boot() {
     syncPointerLockHint();
   }
 
-  $('readerCloseBtn')?.addEventListener('click', () => {
+  function closeReaderFromUi() {
     if (controller.readerItem) {
       controller.interact(openReader, closeReader, openLockModal);
       syncMobileControlsVisibility();
+    } else if (!readerEl.hidden) {
+      closeReader();
+    }
+  }
+
+  $('readerCloseBtn')?.addEventListener('click', closeReaderFromUi);
+  $('readerTopCloseBtn')?.addEventListener('click', closeReaderFromUi);
+  readerEl?.addEventListener('click', (e) => {
+    // Clicking dark outer backdrop closes reader cleanly as a third safety exit
+    if (e.target === readerEl) {
+      closeReaderFromUi();
     }
   });
 

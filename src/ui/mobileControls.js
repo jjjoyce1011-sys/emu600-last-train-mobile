@@ -1,11 +1,13 @@
 /**
- * Dedicated Mobile / Tablet Multi-Touch Control Layer for EMU600: LAST TRAIN.
+ * Dedicated Mobile / Tablet Multi-Touch Control Layer for EMU600: LAST TRAIN (Hotfix v2).
  * Always enabled by default (never relies on User-Agent sniffing so iPadOS desktop-mode UA never hides controls!).
  *
  * Strictly isolates multi-touch pointers by `pointerId`:
- *  - Left joystick (`joyPointerId`): full 360° analog movement, outer ring (>= 78%) auto-sprints.
+ *  - Left enlarged virtual joystick (`joyPointerId`): smooth linear analog speed from deadzone (0.08) to 1.0.
  *  - Right look pad (`lookPointerId`): smooth drag-to-look camera control with ZERO accidental attacks.
- *  - Right 3 buttons ONLY (no crouch, no jump): Interact/QTE Escape, Flashlight, Attack.
+ *  - Right 2×2 action cluster (NO crouch, NO jump):
+ *      • Row 1: Sprint Toggle (tap to toggle walk/sprint), Flashlight
+ *      • Row 2: Attack, Interact (auto-morphs into crimson QTE Escape tap+hold)
  *  - Corner Pause button (replaces Esc) + direct QTE ring tap/hold support.
  */
 export function createMobileControls({
@@ -14,6 +16,7 @@ export function createMobileControls({
   joyZoneEl,
   joyBaseEl,
   joyKnobEl,
+  btnSprint,
   btnInteract,
   btnFlashlight,
   btnAttack,
@@ -26,14 +29,14 @@ export function createMobileControls({
   onToggleFlashlight,
   onPause
 }) {
-  const JOY_MAX_RADIUS = 46;
-  const JOY_DEADZONE = 0.12;
-  const SPRINT_THRESHOLD = 0.78;
+  const JOY_DEADZONE = 0.08;
 
   let active = false;
   let joyPointerId = null;
   let joyOrigin = { x: 0, y: 0 };
-  let joyAxis = { x: 0, y: 0, sprint: false };
+  let joyMaxRadius = 56;
+  let joyAxis = { x: 0, y: 0, mag: 0 };
+  let sprintToggled = false;
 
   let lookPointerId = null;
   let lookLast = { x: 0, y: 0 };
@@ -49,28 +52,47 @@ export function createMobileControls({
     interactTaps: 0,
     attackTaps: 0,
     flashlightTaps: 0,
+    sprintTaps: 0,
     qteTaps: 0
   };
 
-  function updateJoyVisual(dx, dy, sprinting) {
+  function syncSprintVisual() {
+    if (btnSprint) {
+      btnSprint.classList.toggle('is-on', sprintToggled);
+      btnSprint.setAttribute('aria-pressed', String(sprintToggled));
+      const subEl = btnSprint.querySelector('.m-btn-sub');
+      if (subEl) subEl.textContent = sprintToggled ? '跑步中' : '走路';
+    }
+    if (joyBaseEl) {
+      joyBaseEl.classList.toggle('is-sprinting', sprintToggled && joyAxis.mag > 0);
+    }
+  }
+
+  function updateJoyVisual(dx, dy) {
     if (joyKnobEl) {
       joyKnobEl.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
     }
     if (joyBaseEl) {
       joyBaseEl.classList.toggle('is-active', joyPointerId !== null);
-      joyBaseEl.classList.toggle('is-sprinting', Boolean(sprinting));
+      joyBaseEl.classList.toggle('is-sprinting', sprintToggled && joyAxis.mag > 0);
     }
+  }
+
+  function pushMoveToController() {
+    const effectiveSprint = sprintToggled && joyAxis.mag > 0;
+    stats.sprintActive = effectiveSprint;
+    controller.setTouchMove?.(joyAxis.y, joyAxis.x, effectiveSprint);
   }
 
   function resetJoystick() {
     joyPointerId = null;
     joyAxis.x = 0;
     joyAxis.y = 0;
-    joyAxis.sprint = false;
+    joyAxis.mag = 0;
     stats.joyActive = false;
     stats.sprintActive = false;
     controller.setTouchMove?.(0, 0, false);
-    updateJoyVisual(0, 0, false);
+    updateJoyVisual(0, 0);
   }
 
   function resetLook() {
@@ -95,8 +117,11 @@ export function createMobileControls({
     releaseQteHold(null);
   }
 
-  function computeJoyCenter() {
+  function measureJoyGeometry() {
     const rect = joyBaseEl.getBoundingClientRect();
+    const knobW = joyKnobEl?.getBoundingClientRect().width || 52;
+    // Dynamic radius scales cleanly between phone (~52px) and iPad (~62px)
+    joyMaxRadius = Math.max(42, (rect.width - knobW) * 0.5 + 8);
     return {
       x: rect.left + rect.width * 0.5,
       y: rect.top + rect.height * 0.5
@@ -107,28 +132,28 @@ export function createMobileControls({
     const rawDx = clientX - joyOrigin.x;
     const rawDy = clientY - joyOrigin.y;
     const dist = Math.hypot(rawDx, rawDy);
-    const clampedDist = Math.min(JOY_MAX_RADIUS, dist);
+    const clampedDist = Math.min(joyMaxRadius, dist);
     const angle = Math.atan2(rawDy, rawDx);
     const visX = Math.cos(angle) * clampedDist;
     const visY = Math.sin(angle) * clampedDist;
-    const mag = clampedDist / JOY_MAX_RADIUS;
+    const rawMag = clampedDist / joyMaxRadius;
 
-    if (mag < JOY_DEADZONE) {
+    if (rawMag < JOY_DEADZONE) {
       joyAxis.x = 0;
       joyAxis.y = 0;
-      joyAxis.sprint = false;
+      joyAxis.mag = 0;
     } else {
-      const scaled = (mag - JOY_DEADZONE) / (1 - JOY_DEADZONE);
-      joyAxis.x = Math.cos(angle) * scaled; // +right, -left
-      joyAxis.y = -Math.sin(angle) * scaled; // +forward (up on screen), -backward
-      joyAxis.sprint = mag >= SPRINT_THRESHOLD;
+      // Pure smooth linear analog ramp from deadzone (0.08) -> full throw (1.0)
+      const smoothMag = (rawMag - JOY_DEADZONE) / (1 - JOY_DEADZONE);
+      joyAxis.x = Math.cos(angle) * smoothMag; // +right, -left
+      joyAxis.y = -Math.sin(angle) * smoothMag; // +forward (up on screen), -backward
+      joyAxis.mag = smoothMag;
     }
-    stats.sprintActive = joyAxis.sprint;
-    controller.setTouchMove?.(joyAxis.y, joyAxis.x, joyAxis.sprint);
-    updateJoyVisual(visX, visY, joyAxis.sprint);
+    pushMoveToController();
+    updateJoyVisual(visX, visY);
   }
 
-  // --- 1. Left Virtual Joystick (strictly tracked by joyPointerId) ---
+  // --- 1. Left Enlarged Virtual Joystick (strictly tracked by joyPointerId) ---
   joyZoneEl?.addEventListener('pointerdown', (e) => {
     if (!active) return;
     e.preventDefault();
@@ -137,7 +162,7 @@ export function createMobileControls({
     if (joyPointerId !== null) return;
     joyPointerId = e.pointerId;
     stats.joyActive = true;
-    joyOrigin = computeJoyCenter();
+    joyOrigin = measureJoyGeometry();
     try { joyZoneEl.setPointerCapture?.(e.pointerId); } catch {}
     applyJoyPointer(e.clientX, e.clientY);
   }, { passive: false });
@@ -181,7 +206,6 @@ export function createMobileControls({
     lookLast.y = e.clientY;
     if (dx || dy) {
       stats.lookDeltas++;
-      // Slightly boost touch drag responsiveness relative to desktop mouse pixel deltas
       controller.look(dx * 2.15, dy * 1.95);
     }
   }, { passive: false });
@@ -195,7 +219,23 @@ export function createMobileControls({
   lookZoneEl?.addEventListener('pointercancel', endLook);
   lookZoneEl?.addEventListener('lostpointercapture', endLook);
 
-  // --- 3. Right Button #1: Interact (auto-morphs into QTE Escape tap+hold during grabs!) ---
+  // --- 3. Right Button #0 (2×2 Top-Left): Sprint Toggle (Tap to toggle walk / sprint!) ---
+  btnSprint?.addEventListener('pointerdown', (e) => {
+    if (!active || btnSprint.disabled) return;
+    e.preventDefault();
+    e.stopPropagation();
+    audio?.unlockSync?.();
+    stats.sprintTaps++;
+    sprintToggled = !sprintToggled;
+    btnSprint.classList.add('is-pressed');
+    syncSprintVisual();
+    pushMoveToController();
+  }, { passive: false });
+  const endSprintBtn = () => btnSprint?.classList.remove('is-pressed');
+  btnSprint?.addEventListener('pointerup', endSprintBtn);
+  btnSprint?.addEventListener('pointercancel', endSprintBtn);
+
+  // --- 4. Right Button #1 (2×2 Bottom-Right): Interact / QTE Escape ---
   const triggerInteractDown = (e, fromQteCard = false) => {
     if (!active) return;
     e.preventDefault();
@@ -229,12 +269,11 @@ export function createMobileControls({
   btnInteract?.addEventListener('pointerup', (e) => triggerInteractUp(e, false));
   btnInteract?.addEventListener('pointercancel', (e) => triggerInteractUp(e, false));
 
-  // Direct QTE ring card tap/hold support
   qteCardEl?.addEventListener('pointerdown', (e) => triggerInteractDown(e, true), { passive: false });
   qteCardEl?.addEventListener('pointerup', (e) => triggerInteractUp(e, true));
   qteCardEl?.addEventListener('pointercancel', (e) => triggerInteractUp(e, true));
 
-  // --- 4. Right Button #2: Flashlight ---
+  // --- 5. Right Button #2 (2×2 Top-Right): Flashlight ---
   btnFlashlight?.addEventListener('pointerdown', (e) => {
     if (!active || btnFlashlight.disabled) return;
     e.preventDefault();
@@ -248,7 +287,7 @@ export function createMobileControls({
   btnFlashlight?.addEventListener('pointerup', endFlash);
   btnFlashlight?.addEventListener('pointercancel', endFlash);
 
-  // --- 5. Right Button #3: Crowbar Attack ---
+  // --- 6. Right Button #3 (2×2 Bottom-Left): Crowbar Attack ---
   btnAttack?.addEventListener('pointerdown', (e) => {
     if (!active || btnAttack.disabled) return;
     e.preventDefault();
@@ -262,7 +301,7 @@ export function createMobileControls({
   btnAttack?.addEventListener('pointerup', endAttack);
   btnAttack?.addEventListener('pointercancel', endAttack);
 
-  // --- 6. Top-Right Corner Pause Button (replaces Esc) ---
+  // --- 7. Top-Right Corner Pause Button ---
   btnPause?.addEventListener('pointerdown', (e) => {
     if (!active) return;
     e.preventDefault();
@@ -290,7 +329,11 @@ export function createMobileControls({
     }
     lastHudQte = inQte;
 
-    // 1. Interact / QTE button state
+    if (btnSprint) {
+      btnSprint.disabled = inQte;
+      syncSprintVisual();
+    }
+
     if (btnInteract) {
       btnInteract.classList.toggle('is-qte', inQte);
       btnInteract.classList.toggle('is-highlight', !inQte && Boolean(hud.hasInteractable));
@@ -305,7 +348,6 @@ export function createMobileControls({
       }
     }
 
-    // 2. Flashlight button state
     if (btnFlashlight) {
       const hasTorch = Boolean(controller.hasFlashlight);
       const torchOn = hasTorch && Boolean(controller.lightingRig?.flashlight?.isEnabled?.());
@@ -316,7 +358,6 @@ export function createMobileControls({
       if (subEl) subEl.textContent = hasTorch ? (torchOn ? '開' : '關') : '未取得';
     }
 
-    // 3. Crowbar Attack button state
     if (btnAttack) {
       const hasBar = Boolean(controller.hasCrowbar);
       btnAttack.disabled = !hasBar || inQte;
@@ -326,10 +367,18 @@ export function createMobileControls({
     }
   }
 
+  syncSprintVisual();
+
   return {
     setVisible,
     syncHud,
     resetAllInputs,
-    getStats: () => ({ ...stats, joyAxis: { ...joyAxis } })
+    isSprintToggled: () => sprintToggled,
+    setSprintToggled: (val) => {
+      sprintToggled = Boolean(val);
+      syncSprintVisual();
+      pushMoveToController();
+    },
+    getStats: () => ({ ...stats, sprintToggled, joyMaxRadius, joyAxis: { ...joyAxis } })
   };
 }

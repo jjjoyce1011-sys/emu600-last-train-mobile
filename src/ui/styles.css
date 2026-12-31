@@ -1619,17 +1619,21 @@ button.secondary {
   display: none !important;
 }
 
-
 /* =====================================================================
- * Mobile / Tablet Edition: Multi-Touch HUD, Safe Area, Portrait Guide,
- * iOS Safari / Android Chrome Gesture & Landscape Overflow Protection
+ * Mobile / Tablet Edition (Hotfix v2):
+ *  - Triple-Safe Fixed Head/Footer Reader (#reader) for 300px-tall iPhone Chrome
+ *  - Strict WebKit Double-Tap & Pinch Zoom Blocking
+ *  - Enlarged Smooth-Analog Joystick + Right 2x2 Layout with Sprint Toggle
+ *  - Safe-Area & Ultra-Short Landscape Protection (844x310 / 667x300 / 1180x820)
  * ===================================================================== */
 html, body {
   height: 100dvh;
   overscroll-behavior: none;
+  touch-action: none;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1645,31 +1649,32 @@ html, body {
 }
 
 #status {
-  left: calc(16px + env(safe-area-inset-left));
-  top: calc(12px + env(safe-area-inset-top));
-  max-width: calc(100vw - 110px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  left: calc(14px + env(safe-area-inset-left));
+  top: calc(10px + env(safe-area-inset-top));
+  max-width: calc(100vw - 104px - env(safe-area-inset-left) - env(safe-area-inset-right));
   font-size: 13px;
   padding: 7px 13px;
 }
 
 #prompt {
-  bottom: calc(18px + env(safe-area-inset-bottom));
-  max-width: min(52vw, 420px);
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  max-width: min(48vw, 400px);
   text-align: center;
-  font-size: 13.5px;
-  padding: 7px 14px;
+  font-size: 13px;
+  padding: 6px 13px;
 }
 
 #caption {
-  bottom: calc(74px + env(safe-area-inset-bottom));
-  max-width: min(62vw, 560px);
-  font-size: clamp(14.5px, 2.2vw, 19px);
+  bottom: calc(64px + env(safe-area-inset-bottom));
+  max-width: min(56vw, 540px);
+  font-size: clamp(14px, 2.1vw, 19px);
 }
 
 /* QTE Overlay: Direct Tap & Hold Enabled! */
 #qteOverlay {
   z-index: 9;
   pointer-events: none;
+  touch-action: none;
 }
 
 #qteOverlay .qte-card {
@@ -1714,21 +1719,21 @@ html, body {
 
 .m-pause-btn {
   position: fixed;
-  top: calc(12px + env(safe-area-inset-top));
-  right: calc(14px + env(safe-area-inset-right));
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
   z-index: 3;
   width: 46px;
   height: 46px;
   border-radius: 50%;
   border: 1px solid rgba(190, 210, 220, 0.34);
-  background: rgba(12, 18, 22, 0.72);
+  background: rgba(12, 18, 22, 0.74);
   backdrop-filter: blur(8px);
   color: #edf3f6;
   font-size: 18px;
   display: grid;
   place-items: center;
   pointer-events: auto;
-  touch-action: none;
+  touch-action: manipulation;
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
@@ -1738,14 +1743,14 @@ html, body {
   background: rgba(34, 48, 56, 0.88);
 }
 
-/* Bottom-Left Virtual Joystick */
+/* Bottom-Left Enlarged Virtual Joystick (Tablet default: 162px base / 58px knob) */
 .m-joy-zone {
   position: fixed;
   left: calc(16px + env(safe-area-inset-left));
   bottom: calc(14px + env(safe-area-inset-bottom));
   z-index: 2;
-  width: 142px;
-  height: 152px;
+  width: 178px;
+  height: 190px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1757,12 +1762,12 @@ html, body {
 
 .m-joy-base {
   position: relative;
-  width: 118px;
-  height: 118px;
+  width: 162px;
+  height: 162px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(16, 24, 30, 0.38) 0%, rgba(10, 15, 20, 0.70) 100%);
-  border: 2px solid rgba(176, 202, 214, 0.32);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(0, 0, 0, 0.35);
+  background: radial-gradient(circle, rgba(16, 24, 30, 0.34) 0%, rgba(10, 15, 20, 0.72) 100%);
+  border: 2.5px solid rgba(176, 202, 214, 0.42);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.46), inset 0 0 22px rgba(0, 0, 0, 0.38);
   display: grid;
   place-items: center;
   transition: border-color 0.14s ease, box-shadow 0.14s ease;
@@ -1770,41 +1775,44 @@ html, body {
 
 .m-joy-ring {
   position: absolute;
-  inset: 10px;
+  inset: 22px;
   border-radius: 50%;
-  border: 1px dashed rgba(176, 202, 214, 0.22);
+  border: 1.5px dashed rgba(176, 202, 214, 0.24);
   pointer-events: none;
 }
 
 .m-joy-base.is-active {
-  border-color: rgba(200, 224, 236, 0.62);
+  border-color: rgba(206, 230, 240, 0.72);
 }
 
 .m-joy-base.is-sprinting {
-  border-color: rgba(240, 184, 96, 0.88);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.48), 0 0 18px rgba(240, 184, 96, 0.35);
+  border-color: rgba(244, 188, 92, 0.92);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.48), 0 0 22px rgba(244, 188, 92, 0.38);
 }
 
 .m-joy-knob {
-  width: 46px;
-  height: 46px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 32%, rgba(235, 243, 247, 0.92), rgba(142, 168, 180, 0.72));
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  background: radial-gradient(circle at 35% 32%, rgba(240, 247, 250, 0.94), rgba(142, 168, 180, 0.76));
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.58);
   pointer-events: none;
   will-change: transform;
 }
 
 .m-joy-hint {
   font-size: 11px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   color: rgba(214, 226, 232, 0.66);
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
   pointer-events: none;
 }
 
-/* Bottom-Right 3 Action Buttons ONLY (Interact, Flashlight, Attack) */
+/* Bottom-Right Clean 2×2 Action Cluster:
+ *   Row 1: [Sprint Toggle]  [Flashlight]
+ *   Row 2: [Attack]         [Interact / QTE Escape]
+ */
 .m-actions {
   position: fixed;
   right: calc(16px + env(safe-area-inset-right));
@@ -1814,23 +1822,30 @@ html, body {
   grid-template-columns: auto auto;
   grid-template-rows: auto auto;
   gap: 12px;
-  align-items: end;
-  justify-items: end;
+  align-items: center;
+  justify-items: center;
   pointer-events: none;
+}
+
+.m-btn-sprint {
+  grid-column: 1;
+  grid-row: 1;
+  width: 64px;
+  height: 64px;
 }
 
 .m-btn-torch {
   grid-column: 2;
   grid-row: 1;
-  width: 62px;
-  height: 62px;
+  width: 64px;
+  height: 64px;
 }
 
 .m-btn-attack {
   grid-column: 1;
   grid-row: 2;
-  width: 68px;
-  height: 68px;
+  width: 70px;
+  height: 70px;
 }
 
 .m-btn-interact {
@@ -1843,8 +1858,8 @@ html, body {
 .m-action-btn {
   appearance: none;
   border-radius: 50%;
-  border: 2px solid rgba(176, 202, 214, 0.38);
-  background: rgba(12, 18, 24, 0.72);
+  border: 2px solid rgba(176, 202, 214, 0.40);
+  background: rgba(12, 18, 24, 0.74);
   backdrop-filter: blur(8px);
   color: #edf3f6;
   font: inherit;
@@ -1855,9 +1870,9 @@ html, body {
   gap: 1px;
   padding: 4px;
   pointer-events: auto;
-  touch-action: none;
+  touch-action: manipulation;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.52);
   transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
 }
 
@@ -1869,14 +1884,14 @@ html, body {
 .m-btn-label {
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   line-height: 1.15;
 }
 
 .m-btn-sub {
   font-size: 10px;
   letter-spacing: 0.04em;
-  color: rgba(206, 220, 226, 0.76);
+  color: rgba(206, 220, 226, 0.78);
   line-height: 1.1;
 }
 
@@ -1891,6 +1906,17 @@ html, body {
 .m-action-btn:active:not(:disabled) {
   transform: scale(0.92);
   background: rgba(34, 48, 58, 0.90);
+}
+
+.m-btn-sprint.is-on {
+  border-color: #f4be64;
+  background: rgba(74, 48, 14, 0.86);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.52), 0 0 18px rgba(244, 190, 100, 0.42);
+}
+
+.m-btn-sprint.is-on .m-btn-sub {
+  color: #ffe2a4;
+  font-weight: 700;
 }
 
 .m-btn-interact.is-highlight {
@@ -1984,51 +2010,123 @@ html, body {
   margin-top: 6px;
   min-height: 44px;
   padding: 10px 18px;
+  touch-action: manipulation;
 }
 
-/* Touch-Friendly Reader, Padlock & Modals (Zero Landscape Overflow!) */
+/* =====================================================================
+ * TRIPLE-SAFE #reader (Fixed Head + Scrollable Body + Fixed Footer + ✕)
+ * Explicitly overrides #reader article.newspaper-mode specificity!
+ * ===================================================================== */
 #reader {
-  padding: calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  height: 100dvh;
+  padding:
+    calc(8px + env(safe-area-inset-top))
+    calc(12px + env(safe-area-inset-right))
+    calc(8px + env(safe-area-inset-bottom))
+    calc(12px + env(safe-area-inset-left));
+  touch-action: manipulation;
 }
 
-#reader article {
-  max-height: 90dvh;
+#reader article,
+#reader article.newspaper-mode {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: min(39rem, 94vw);
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding: 16px 20px 12px;
+}
+
+.reader-top-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 240, 212, 0.58);
+  background: rgba(26, 22, 18, 0.90);
+  color: #fff8eb;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.reader-top-close:active {
+  transform: scale(0.92);
+  background: #463a2c;
+}
+
+.reader-fixed-head {
+  flex: 0 0 auto;
+  padding-right: 44px;
+}
+
+.reader-scroll-body {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
+  overscroll-behavior: contain;
+  padding: 4px 6px 6px 0;
+}
+
+.reader-fixed-foot {
+  flex: 0 0 auto;
+  margin-top: 8px !important;
+  padding-top: 8px;
+  border-top: 1px solid rgba(46, 38, 28, 0.28);
 }
 
 .reader-close-btn {
-  min-height: 44px;
-  padding: 10px 18px;
+  min-height: 42px;
+  padding: 8px 18px;
   font-size: 14px;
+  touch-action: manipulation;
 }
 
+/* Touch-Friendly Padlock & Modals (Zero Landscape Overflow!) */
 #lockModal {
-  padding: calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  height: 100dvh;
+  padding:
+    calc(8px + env(safe-area-inset-top))
+    calc(12px + env(safe-area-inset-right))
+    calc(8px + env(safe-area-inset-bottom))
+    calc(12px + env(safe-area-inset-left));
+  touch-action: manipulation;
 }
 
 .lock-card {
-  max-height: 92dvh;
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 
 .lock-close {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 42px;
+  min-height: 42px;
+  touch-action: manipulation;
 }
 
 .kp-grid button {
-  min-height: 46px;
+  min-height: 44px;
   font-size: 18px;
   touch-action: manipulation;
 }
 
 .dial-arrow {
   min-width: 48px;
-  min-height: 44px;
+  min-height: 42px;
   font-size: 16px;
   touch-action: manipulation;
 }
@@ -2039,7 +2137,7 @@ html, body {
 }
 
 .dial-pull-btn {
-  min-height: 46px;
+  min-height: 44px;
   touch-action: manipulation;
 }
 
@@ -2048,9 +2146,17 @@ html, body {
 }
 
 .cinema-modal {
-  max-height: 92dvh;
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
+.menu-btn,
+.cinema-btn,
+.modal-close-btn {
+  touch-action: manipulation;
 }
 
 .credits-skip-btn {
@@ -2058,80 +2164,125 @@ html, body {
   bottom: calc(18px + env(safe-area-inset-bottom));
   min-height: 44px;
   padding: 10px 18px;
+  touch-action: manipulation;
 }
 
-/* Compact Phone Landscape Scaling (e.g. 844x390 iPhone / Pixel) */
+/* Phone Landscape (<= 460px height, e.g. 844x390) */
 @media (max-height: 460px) {
   .menu-screen {
-    padding: calc(14px + env(safe-area-inset-top)) calc(22px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left));
+    padding: calc(12px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
   }
   .menu-content {
-    gap: 14px;
+    gap: 12px;
   }
   .menu-title {
-    font-size: 46px;
+    font-size: 44px;
   }
   .menu-tagline {
-    margin-top: 6px;
+    margin-top: 4px;
     font-size: 13px;
   }
   .menu-nav {
     gap: 4px;
   }
   .menu-btn {
-    padding: 6px 14px 6px 10px;
+    padding: 5px 14px 5px 10px;
     font-size: 15px;
   }
   .menu-bottom-note {
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    left: calc(22px + env(safe-area-inset-left));
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    left: calc(20px + env(safe-area-inset-left));
     font-size: 11px;
   }
+  /* Enlarged Phone Joystick: 140px base / 50px knob */
   .m-joy-zone {
-    width: 126px;
-    height: 132px;
+    width: 154px;
+    height: 162px;
     left: calc(12px + env(safe-area-inset-left));
     bottom: calc(10px + env(safe-area-inset-bottom));
   }
   .m-joy-base {
-    width: 104px;
-    height: 104px;
+    width: 140px;
+    height: 140px;
+  }
+  .m-joy-ring {
+    inset: 18px;
   }
   .m-joy-knob {
-    width: 40px;
-    height: 40px;
+    width: 50px;
+    height: 50px;
   }
   .m-actions {
     right: calc(12px + env(safe-area-inset-right));
     bottom: calc(10px + env(safe-area-inset-bottom));
     gap: 9px;
   }
+  .m-btn-sprint,
   .m-btn-torch {
-    width: 54px;
-    height: 54px;
+    width: 56px;
+    height: 56px;
   }
   .m-btn-attack {
-    width: 60px;
-    height: 60px;
+    width: 62px;
+    height: 62px;
   }
   .m-btn-interact {
     width: 68px;
     height: 68px;
   }
   .m-btn-icon {
-    font-size: 16px;
+    font-size: 15px;
   }
   .m-btn-label {
     font-size: 12px;
   }
   #qteOverlay .qte-card {
-    padding: 12px 18px;
-    gap: 8px;
+    padding: 10px 16px;
+    gap: 6px;
   }
   .qte-ring-wrap,
   .qte-svg {
-    width: 104px;
-    height: 104px;
+    width: 98px;
+    height: 98px;
+  }
+  /* Compact Reader & Modals for Phone Landscape */
+  #reader article,
+  #reader article.newspaper-mode {
+    padding: 10px 14px 8px;
+  }
+  .news-masthead {
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .news-paper-name {
+    font-size: 22px;
+  }
+  .news-meta-left,
+  .news-meta-right {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  #reader article h2,
+  #reader article.newspaper-mode h2 {
+    font-size: 18px;
+    margin: 2px 0 4px;
+    line-height: 1.25;
+  }
+  .news-subhead {
+    font-size: 12.5px;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+  }
+  #reader article.newspaper-mode #readingBodyWrap p,
+  #reader p {
+    font-size: 14.5px;
+    line-height: 1.68;
+    margin: 0 0 0.65em;
+  }
+  .reader-close-btn {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 13px;
   }
   .lock-card {
     padding: 10px 14px;
@@ -2140,50 +2291,243 @@ html, body {
     margin-bottom: 6px;
   }
   .lock-header h3 {
-    font-size: 16px;
+    font-size: 15.5px;
     margin: 0;
   }
   .lock-subtitle {
-    font-size: 11.5px;
+    font-size: 11px;
     margin: 2px 0 0;
   }
   .kp-display {
-    margin-bottom: 8px;
-    padding: 6px 8px;
+    margin-bottom: 6px;
+    padding: 5px 8px;
   }
   .kp-slot {
-    height: 34px;
-    font-size: 20px;
+    height: 30px;
+    font-size: 18px;
   }
   .kp-grid {
-    gap: 6px;
+    gap: 5px;
   }
   .kp-grid button {
-    min-height: 38px;
-    padding: 6px 0;
-    font-size: 16px;
+    min-height: 36px;
+    padding: 5px 0;
+    font-size: 15.5px;
   }
   .lock-feedback {
-    margin: 6px 0 0;
-    min-height: 16px;
-    font-size: 12px;
+    margin: 5px 0 0;
+    min-height: 14px;
+    font-size: 11.5px;
   }
   .dial-shackle {
-    height: 22px;
+    height: 18px;
     margin-bottom: -4px;
   }
   .dial-brass-body {
-    padding: 10px 12px;
+    padding: 8px 10px;
   }
   .dial-arrow {
-    min-height: 34px;
-    padding: 4px 0;
+    min-height: 32px;
+    padding: 3px 0;
   }
   .dial-drum {
-    padding: 4px 0;
+    padding: 3px 0;
   }
   .dial-pull-btn {
-    min-height: 38px;
-    margin-top: 8px;
+    min-height: 36px;
+    margin-top: 6px;
+  }
+  .pause-modal {
+    padding: 14px 18px;
+  }
+  .pause-modal .modal-title {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .pause-nav {
+    gap: 2px;
+  }
+  .pause-nav .menu-btn {
+    padding: 5px 12px;
+    font-size: 14.5px;
+  }
+  .modal-foot-hint {
+    margin-top: 6px;
+    font-size: 11px;
+  }
+}
+
+/* Ultra-Short iPhone Chrome Landscape (<= 335px height, e.g. 844x310 & 667x300) */
+@media (max-height: 335px) {
+  .m-joy-zone {
+    width: 144px;
+    height: 142px;
+    left: calc(10px + env(safe-area-inset-left));
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    gap: 0;
+  }
+  .m-joy-base {
+    width: 136px;
+    height: 136px;
+  }
+  .m-joy-knob {
+    width: 48px;
+    height: 48px;
+  }
+  .m-joy-hint {
+    display: none;
+  }
+  .m-actions {
+    right: calc(10px + env(safe-area-inset-right));
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    gap: 7px;
+  }
+  .m-btn-sprint,
+  .m-btn-torch {
+    width: 52px;
+    height: 52px;
+  }
+  .m-btn-attack {
+    width: 56px;
+    height: 56px;
+  }
+  .m-btn-interact {
+    width: 62px;
+    height: 62px;
+  }
+  .m-btn-icon {
+    font-size: 14px;
+  }
+  .m-btn-label {
+    font-size: 11px;
+  }
+  .m-btn-sub {
+    font-size: 9px;
+  }
+  .m-pause-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+  /* Ultra-compact Reader: guarantees head + scrollable body + footer all fit cleanly inside 300px! */
+  #reader article,
+  #reader article.newspaper-mode {
+    padding: 8px 12px 6px;
+  }
+  .reader-top-close {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    top: 6px;
+    right: 6px;
+  }
+  .reader-fixed-head {
+    padding-right: 40px;
+  }
+  .news-masthead {
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+    gap: 4px;
+  }
+  .news-paper-name {
+    font-size: 18px;
+    letter-spacing: 0.14em;
+  }
+  .news-meta-left,
+  .news-meta-right {
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  #reader article h2,
+  #reader article.newspaper-mode h2 {
+    font-size: 15.5px;
+    margin: 1px 0 3px;
+  }
+  .news-subhead {
+    font-size: 11.5px;
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+  }
+  #reader article.newspaper-mode #readingBodyWrap p,
+  #reader p {
+    font-size: 13.5px;
+    line-height: 1.58;
+    margin: 0 0 0.55em;
+  }
+  .reader-fixed-foot {
+    margin-top: 5px !important;
+    padding-top: 5px;
+  }
+  .reader-hint {
+    font-size: 11px;
+  }
+  .reader-close-btn {
+    min-height: 34px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+  }
+  /* Ultra-compact Lock & Pause at 300px height */
+  .lock-card {
+    padding: 7px 12px;
+  }
+  .lock-header {
+    margin-bottom: 4px;
+  }
+  .lock-close {
+    min-width: 34px;
+    min-height: 34px;
+  }
+  .kp-display {
+    margin-bottom: 5px;
+    padding: 4px 6px;
+  }
+  .kp-slot {
+    height: 26px;
+    font-size: 16px;
+  }
+  .kp-grid {
+    gap: 4px;
+  }
+  .kp-grid button {
+    min-height: 32px;
+    padding: 3px 0;
+    font-size: 14.5px;
+  }
+  .dial-shackle {
+    display: none;
+  }
+  .dial-brass-body {
+    padding: 6px 8px;
+  }
+  .dial-arrow {
+    min-height: 28px;
+    font-size: 14px;
+  }
+  .dial-cur {
+    font-size: 20px;
+  }
+  .dial-prev,
+  .dial-next {
+    font-size: 12px;
+  }
+  .dial-pull-btn {
+    min-height: 32px;
+    margin-top: 5px;
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+  .pause-modal {
+    padding: 10px 16px;
+  }
+  .pause-modal .modal-eyebrow {
+    font-size: 10px;
+  }
+  .pause-modal .modal-title {
+    font-size: 17px;
+    margin-bottom: 5px;
+  }
+  .pause-nav .menu-btn {
+    padding: 4px 10px;
+    font-size: 13.5px;
   }
 }

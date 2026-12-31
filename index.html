@@ -6,7 +6,7 @@
   <meta name="description" content="EMU600：末班（EMU600: LAST TRAIN）— 下一站，未知。台灣南線區間車第一人稱恐怖遊戲。" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%227%22%20fill=%22%2309141c%22/%3E%3Crect%20x=%226%22%20y=%224%22%20width=%2220%22%20height=%2221%22%20rx=%225%22%20fill=%22%23bdced0%22/%3E%3Cpath%20fill=%22%23173044%22%20d=%22M8%209h7v8H8zm9%200h7v8h-7z%22/%3E%3Cpath%20stroke=%22%23b84430%22%20stroke-width=%222%22%20d=%22M12%207h8%22/%3E%3Cpath%20stroke=%22%23ffe5aa%22%20stroke-width=%223%22%20d=%22M9%2021h4m6%200h4%22/%3E%3Cpath%20stroke=%22%23bdced0%22%20stroke-width=%222%22%20d=%22m12%2024-4%205m12-5%204%205%22/%3E%3C/svg%3E" />
   <title>EMU600：末班 · LAST TRAIN</title>
-  <link rel="stylesheet" href="./src/ui/styles.css?v=v02mob1" />
+  <link rel="stylesheet" href="./src/ui/styles.css?v=v02mob2" />
   <script type="importmap">
     {
       "imports": {
@@ -56,10 +56,15 @@
         <div class="m-joy-ring" aria-hidden="true"></div>
         <div id="mJoyKnob" class="m-joy-knob"></div>
       </div>
-      <span class="m-joy-hint" aria-hidden="true">移動 · 推到底奔跑</span>
+      <span class="m-joy-hint" aria-hidden="true">移動</span>
     </div>
 
     <div class="m-actions" aria-label="右側操作按鈕">
+      <button id="mBtnSprint" class="m-action-btn m-btn-sprint" type="button" aria-pressed="false" aria-label="切換跑步">
+        <span class="m-btn-icon" aria-hidden="true">🏃</span>
+        <span class="m-btn-label">跑步</span>
+        <span class="m-btn-sub">關</span>
+      </button>
       <button id="mBtnFlashlight" class="m-action-btn m-btn-torch" type="button" disabled aria-label="手電筒">
         <span class="m-btn-icon" aria-hidden="true">🔦</span>
         <span class="m-btn-label">手電筒</span>
@@ -294,8 +299,9 @@
       </div>
 
       <div class="controls-grid">
-        <div class="ctrl-item"><kbd>左下搖桿</kbd><span>全向移動，推至外圈自動奔跑</span></div>
+        <div class="ctrl-item"><kbd>左下搖桿</kbd><span>全向平滑調速移動（輕推慢走、滿推全速走）</span></div>
         <div class="ctrl-item"><kbd>右半滑動</kbd><span>第一人稱自由轉動視角（支援邊走邊轉）</span></div>
+        <div class="ctrl-item"><kbd>跑步鈕</kbd><span>點按切換走路／奔跑狀態（免長按）</span></div>
         <div class="ctrl-item"><kbd>互動鈕</kbd><span>乘客交談、讓座、開門、清障、檢視報紙與密碼鎖</span></div>
         <div class="ctrl-item"><kbd>攻擊鈕</kbd><span>取得撬棍後揮擊擊退左右與上下怪手</span></div>
         <div class="ctrl-item"><kbd>手電筒鈕</kbd><span>取得手電筒後手動開啟／關閉照明</span></div>
@@ -430,27 +436,30 @@
     <button id="creditsSkipBtn" type="button" class="credits-skip-btn">跳過</button>
   </section>
 
-  <!-- Reader Modal (standard notes + vintage Taiwanese newspaper mode) -->
+  <!-- Reader Modal (Fixed Head/Footer + Scrollable Body + Triple Close Safety!) -->
   <aside id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readingTitle">
     <article id="readerArticle">
-      <div id="readerNewspaperHead" class="news-masthead" hidden>
-        <div class="news-meta-left">
-          <span id="newsIssueDate"></span>
-          <span id="newsIssueNum"></span>
+      <button id="readerTopCloseBtn" type="button" class="reader-top-close" aria-label="關閉閱讀器">✕</button>
+      <div class="reader-fixed-head">
+        <div id="readerNewspaperHead" class="news-masthead" hidden>
+          <div class="news-meta-left">
+            <span id="newsIssueDate"></span>
+            <span id="newsIssueNum"></span>
+          </div>
+          <div id="newsPaperName" class="news-paper-name"></div>
+          <div class="news-meta-right">
+            <span id="newsRegion"></span>
+          </div>
         </div>
-        <div id="newsPaperName" class="news-paper-name"></div>
-        <div class="news-meta-right">
-          <span id="newsRegion"></span>
-        </div>
+        <small id="readingKicker"></small>
+        <h2 id="readingTitle"></h2>
+        <div id="readingSubhead" class="news-subhead" hidden></div>
       </div>
-      <small id="readingKicker"></small>
-      <h2 id="readingTitle"></h2>
-      <div id="readingSubhead" class="news-subhead" hidden></div>
-      <div id="readingBodyWrap">
+      <div id="readingBodyWrap" class="reader-scroll-body">
         <p id="readingBody"></p>
       </div>
-      <div class="reader-hint-row">
-        <span class="reader-hint">上下滑動可捲動閱讀完整內文</span>
+      <div class="reader-hint-row reader-fixed-foot">
+        <span class="reader-hint">上下滑動閱讀內文</span>
         <button id="readerCloseBtn" type="button" class="reader-close-btn">闔上並返回車廂</button>
       </div>
     </article>
@@ -592,6 +601,6 @@
     </div>
   </aside>
 
-  <script type="module" src="./src/main.js?v=v02mob1"></script>
+  <script type="module" src="./src/main.js?v=v02mob2"></script>
 </body>
 </html>
